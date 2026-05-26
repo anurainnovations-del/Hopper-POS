@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import type { ProductCategory, ProductWithInventory } from '@pedro/types';
+import type { ProductCategory, ProductWithInventory } from '@hopper/types';
 import {
     Plus,
     Search,
@@ -22,7 +22,7 @@ import EditInventoryModal from './components/EditInventoryModal';
 import { getCategories, getCategoryColor } from '@/services/categoryService';
 import { getProductsWithInventory, removeProductFromStore, updateStock, getProductRecipe, getStoreIngredients } from '@/services/inventoryService';
 import { usePermission, PagePermissions } from '@/contexts/PermissionContext';
-import { handleError } from '@pedro/api';
+import { handleError } from '@hopper/api';
 import ProductImage from '@/components/ProductImage';
 import ProductCategoryCard from '@/components/ProductCategoryCard';
 

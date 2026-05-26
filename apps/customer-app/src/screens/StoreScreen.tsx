@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
-import type { ProductWithInventory, Store, ProductCategory } from "@pedro/types";
+import type { ProductWithInventory, Store, ProductCategory } from "@hopper/types";
 import {
   View,
   Text,
@@ -28,7 +28,7 @@ import {
   ShoppingBag,
   Loader2
 } from "lucide-react-native";
-import { createModifiersAPI } from "@pedro/api";
+import { createModifiersAPI } from "@hopper/api";
 import { useCart } from "@/contexts/CartContext";
 import { MainStackParamList } from "@/navigation/types";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";

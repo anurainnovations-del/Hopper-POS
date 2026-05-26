@@ -1,12 +1,12 @@
-# Integration Guide: @pedro/api (Next.js)
+# Integration Guide: @hopper/api (Next.js)
 
-Complete guide to integrating the `@pedro/api` package in your Next.js application (store-pos).
+Complete guide to integrating the `@hopper/api` package in your Next.js application (store-pos).
 
 ## Step 1: Installation
 
 ```bash
 cd apps/store-pos
-npm install @pedro/api @pedro/types @supabase/supabase-js
+npm install @hopper/api @hopper/types @supabase/supabase-js
 ```
 
 Or add to `package.json`:
@@ -14,8 +14,8 @@ Or add to `package.json`:
 ```json
 {
   "dependencies": {
-    "@pedro/api": "workspace:*",
-    "@pedro/types": "workspace:*",
+    "@hopper/api": "workspace:*",
+    "@hopper/types": "workspace:*",
     "@supabase/supabase-js": "^2.47.10"
   }
 }
@@ -90,7 +90,7 @@ import {
   createStoresAPI,
   createProfilesAPI,
   createRidersAPI,
-} from '@pedro/api';
+} from '@hopper/api';
 
 export function useAPI() {
   return useMemo(
@@ -114,7 +114,7 @@ export function useAPI() {
 
 import { useState, useEffect } from 'react';
 import { useAPI } from '@/hooks/useAPI';
-import type { Product } from '@pedro/types';
+import type { Product } from '@hopper/types';
 
 export default function ProductsPage() {
   const api = useAPI();
@@ -153,7 +153,7 @@ export default function ProductsPage() {
 ```typescript
 // app/products/page.tsx
 import { createServerClient } from '@/lib/supabase/server';
-import { createProductsAPI } from '@pedro/api';
+import { createProductsAPI } from '@hopper/api';
 
 export default async function ProductsPage() {
   const supabase = await createServerClient();
@@ -183,7 +183,7 @@ export default async function ProductsPage() {
 
 import { useState, useEffect } from 'react';
 import { useAPI } from './useAPI';
-import type { Product } from '@pedro/types';
+import type { Product } from '@hopper/types';
 
 export function useProducts(storeId?: string) {
   const { products: api } = useAPI();
@@ -249,9 +249,9 @@ export function useProducts(storeId?: string) {
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createProductSchema, type CreateProductInput } from '@pedro/types';
+import { createProductSchema, type CreateProductInput } from '@hopper/types';
 import { useAPI } from '@/hooks/useAPI';
-import { Button, Input } from '@pedro/ui-web';
+import { Button, Input } from '@hopper/ui-web';
 
 export function ProductForm() {
   const { products } = useAPI();
@@ -313,8 +313,8 @@ export function ProductForm() {
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase/client';
-import { createProductsAPI } from '@pedro/api';
-import type { Product } from '@pedro/types';
+import { createProductsAPI } from '@hopper/api';
+import type { Product } from '@hopper/types';
 
 export function useRealtimeProducts(storeId: string) {
   const [products, setProducts] = useState<Product[]>([]);
@@ -368,8 +368,8 @@ export function useRealtimeProducts(storeId: string) {
 
 import { revalidatePath } from 'next/cache';
 import { createServerClient } from '@/lib/supabase/server';
-import { createProductsAPI } from '@pedro/api';
-import type { CreateProductInput } from '@pedro/types';
+import { createProductsAPI } from '@hopper/api';
+import type { CreateProductInput } from '@hopper/types';
 
 export async function createProduct(data: CreateProductInput) {
   const supabase = await createServerClient();
@@ -422,7 +422,7 @@ function handleSubmit(data: CreateProductInput) {
 
 ## Troubleshooting
 
-### Issue: "Module not found: @pedro/api"
+### Issue: "Module not found: @hopper/api"
 
 **Solution:** Build the package first:
 ```bash

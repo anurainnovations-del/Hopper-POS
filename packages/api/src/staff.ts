@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ApiResult, handleError } from './utils';
-import { Staff, Profile } from '@pedro/types';
+import { Staff, Profile } from '@hopper/types';
 
 export function createStaffAPI(supabase: SupabaseClient) {
     async function fetchStaffs(store_id: string): Promise<ApiResult<Staff[]>> {
@@ -33,7 +33,7 @@ export function createStaffAPI(supabase: SupabaseClient) {
                     const storeData = Array.isArray(item.store) ? item.store[0] : item.store;
                     return {
                         profile: profileData as Profile,
-                        store: storeData as Pick<import('@pedro/types').Store, 'id' | 'name'>,
+                        store: storeData as Pick<import('@hopper/types').Store, 'id' | 'name'>,
                     };
                 })
                 .filter((item) => item.profile != null);

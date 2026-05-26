@@ -15,7 +15,7 @@ import { useCart } from "@/contexts/CartContext";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { MainStackParamList } from "@/navigation/types";
 import { supabase } from "@/lib/supabase";
-import { Store } from "@pedro/types";
+import { Store } from "@hopper/types";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type CartScreenNavigationProp = NativeStackNavigationProp<MainStackParamList>;

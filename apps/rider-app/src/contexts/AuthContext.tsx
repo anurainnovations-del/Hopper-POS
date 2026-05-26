@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
-import { UserRole } from "@pedro/types";
+import { UserRole } from "@hopper/types";
 import { supabase } from "@/lib/supabase";
 
 type RiderUser = {

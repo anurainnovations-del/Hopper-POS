@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { ProductCategory, ProductWithInventory, RawIngredient } from '@pedro/types';
+import type { ProductCategory, ProductWithInventory, RawIngredient } from '@hopper/types';
 import { Package, X, Loader2, Plus, Trash2, Sparkles } from 'lucide-react';
 import { getCategoryColor } from '@/services/categoryService';
 import {
@@ -9,7 +9,7 @@ import {
     getGlobalIngredients, getProductRecipe, setProductRecipe, getSuggestedRatios,
 } from '@/services/inventoryService';
 import { fetchModifierGroups, fetchProductModifierGroups, setProductModifierGroups } from '@/services/modifierService';
-import type { ModifierGroup } from '@pedro/types';
+import type { ModifierGroup } from '@hopper/types';
 import ImagePicker from '@/components/ImagePicker';
 
 interface RecipeRow {

@@ -6,7 +6,7 @@ import SearchIcon from "@/components/icons/SearchIcon";
 import EmptyStoreIllustration from "@/components/illustrations/EmptyStore";
 import { useCart } from "./context/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { ProductCategory, ProductWithInventory } from "@pedro/types";
+import { ProductCategory, ProductWithInventory } from "@hopper/types";
 import { getProductsWithInventory } from "@/services/inventoryService";
 import { getCategories, getCategoryColor } from "@/services/categoryService";
 import { Loader2 } from "lucide-react";

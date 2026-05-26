@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { X, Save, Loader2, MapPin, Store as StoreIcon, Tag, Plus } from 'lucide-react';
-import type { Store, StoreCategory } from '@pedro/types';
+import type { Store, StoreCategory } from '@hopper/types';
 import { supabase } from '@/utils/supabase/client';
 import ImagePicker from '@/components/ImagePicker';
 import { uploadStoreImage } from '@/services/storeService';

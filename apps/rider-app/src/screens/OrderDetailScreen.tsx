@@ -27,7 +27,7 @@ import {
 } from "lucide-react-native";
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from "react-native-maps";
 import Geolocation from "@react-native-community/geolocation";
-import { OrderStatus } from "@pedro/types";
+import { OrderStatus } from "@hopper/types";
 import { supabase } from "@/lib/supabase";
 import { useRiderAvailability } from "@/contexts/RiderAvailabilityContext";
 import {

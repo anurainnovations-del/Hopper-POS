@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { User, Session } from "@supabase/supabase-js";
-import { UserRole, type Profile } from "@pedro/types";
+import { UserRole, type Profile } from "@hopper/types";
 import { supabase } from "@/lib/supabase";
 import { authService } from "@/services/auth.service";
 import { registerForOrderPushNotifications } from "@/services/pushNotifications.service";

@@ -1,6 +1,6 @@
 "use client";
 
-import { ProductCategory } from "@pedro/types";
+import { ProductCategory } from "@hopper/types";
 import { X } from "lucide-react";
 
 export default function ProductCategoryCard({

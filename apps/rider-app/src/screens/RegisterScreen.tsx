@@ -16,7 +16,7 @@ import {
   UserRole,
   RiderStatus,
   VehicleType as RiderVehicleType,
-} from "@pedro/types";
+} from "@hopper/types";
 import { Button, CheckBox, Input, InputField } from "../components";
 import { ChevronLeft, User, Mail, Phone, Lock } from "lucide-react-native";
 import { supabase } from "@/lib/supabase";

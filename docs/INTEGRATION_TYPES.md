@@ -1,10 +1,10 @@
-# Integration Guide: @pedro/types
+# Integration Guide: @hopper/types
 
-Complete guide to integrating the `@pedro/types` package for TypeScript types and Zod validation schemas across all applications.
+Complete guide to integrating the `@hopper/types` package for TypeScript types and Zod validation schemas across all applications.
 
 ## Overview
 
-`@pedro/types` provides:
+`@hopper/types` provides:
 - **TypeScript types** for all database entities
 - **Zod schemas** for runtime validation
 - **Inferred types** from schemas for forms
@@ -17,11 +17,11 @@ Install in any app (Next.js or React Native):
 ```bash
 # For Next.js (store-pos)
 cd apps/store-pos
-npm install @pedro/types
+npm install @hopper/types
 
 # For React Native (customer-app, rider-app)
 cd apps/customer-app
-npm install @pedro/types
+npm install @hopper/types
 ```
 
 Or add to `package.json`:
@@ -29,7 +29,7 @@ Or add to `package.json`:
 ```json
 {
   "dependencies": {
-    "@pedro/types": "workspace:*"
+    "@hopper/types": "workspace:*"
   }
 }
 ```
@@ -46,7 +46,7 @@ import {
   Profile,
   OrderStatus,
   UserRole 
-} from '@pedro/types';
+} from '@hopper/types';
 
 // Use in function signatures
 function displayOrder(order: Order) {
@@ -68,7 +68,7 @@ const [status, setStatus] = useState<OrderStatus>(OrderStatus.PENDING);
 Validate data before using it:
 
 ```typescript
-import { orderSchema, productSchema } from '@pedro/types';
+import { orderSchema, productSchema } from '@hopper/types';
 
 // Validate API response
 async function fetchOrder(orderId: string) {
@@ -106,7 +106,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { 
   createProductSchema, 
   type CreateProductInput 
-} from '@pedro/types';
+} from '@hopper/types';
 
 export function ProductForm() {
   const {
@@ -162,7 +162,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { 
   createOrderSchema, 
   type CreateOrderInput 
-} from '@pedro/types';
+} from '@hopper/types';
 
 export function OrderForm() {
   const {
@@ -222,7 +222,7 @@ import {
   InventoryItem,  // Inventory management
   ProductRecipe,  // Product ingredients
   AuditLog,       // Audit trail
-} from '@pedro/types';
+} from '@hopper/types';
 ```
 
 ### Extended Types (with relations)
@@ -232,7 +232,7 @@ import {
   OrderWithDetails,    // Order + customer + store + rider + items
   ProductWithRecipe,   // Product + recipe + inventory items
   StoreWithOwner,      // Store + owner profile + products
-} from '@pedro/types';
+} from '@hopper/types';
 
 // Usage
 const order: OrderWithDetails = {
@@ -261,7 +261,7 @@ import {
   RiderStatus,     // OFFLINE | ONLINE | ON_DELIVERY
   VehicleType,     // MOTORCYCLE | BICYCLE | CAR
   PaymentMethod,   // COD | GCASH | PAYMAYA | BANK_TRANSFER
-} from '@pedro/types';
+} from '@hopper/types';
 
 // Usage
 const user: Profile = {
@@ -293,7 +293,7 @@ import {
   createInventoryItemSchema,
   type CreateProductInput,
   type CreateOrderInput,
-} from '@pedro/types';
+} from '@hopper/types';
 
 // Validate product creation
 const productData = {
@@ -324,7 +324,7 @@ import {
   updateStoreSchema,
   updateOrderStatusSchema,
   type UpdateProductInput,
-} from '@pedro/types';
+} from '@hopper/types';
 
 // Partial validation - only validate provided fields
 const updates = {
@@ -339,7 +339,7 @@ const validated = updateProductSchema.parse(updates);
 ### Custom Validation
 
 ```typescript
-import { deliveryAddressSchema, applyDiscountSchema } from '@pedro/types';
+import { deliveryAddressSchema, applyDiscountSchema } from '@hopper/types';
 
 // Validate delivery address
 const address = {
@@ -369,7 +369,7 @@ const validDiscount = applyDiscountSchema.parse(discountData);
 ```typescript
 // app/api/products/route.ts
 import { NextResponse } from 'next/server';
-import { createProductSchema, type Product } from '@pedro/types';
+import { createProductSchema, type Product } from '@hopper/types';
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -394,7 +394,7 @@ export async function POST(request: Request) {
 ### React Native API Calls
 
 ```typescript
-import { createOrderSchema, type Order } from '@pedro/types';
+import { createOrderSchema, type Order } from '@hopper/types';
 
 async function createOrder(orderData: unknown): Promise<Order | null> {
   // Validate before sending
@@ -420,7 +420,7 @@ async function createOrder(orderData: unknown): Promise<Order | null> {
 
 ```typescript
 import { createClient } from '@supabase/supabase-js';
-import { Product, Order, orderSchema } from '@pedro/types';
+import { Product, Order, orderSchema } from '@hopper/types';
 
 const supabase = createClient(url, key);
 
@@ -472,7 +472,7 @@ export function useValidatedForm<T extends ZodSchema>(
 }
 
 // Usage
-import { createProductSchema } from '@pedro/types';
+import { createProductSchema } from '@hopper/types';
 
 const form = useValidatedForm(createProductSchema, {
   defaultValues: {
@@ -485,7 +485,7 @@ const form = useValidatedForm(createProductSchema, {
 
 ```typescript
 import { ZodError } from 'zod';
-import { createOrderSchema } from '@pedro/types';
+import { createOrderSchema } from '@hopper/types';
 
 function handleOrderSubmit(data: unknown) {
   try {
@@ -514,7 +514,7 @@ function handleOrderSubmit(data: unknown) {
 Schemas include built-in validation messages:
 
 ```typescript
-import { createProfileSchema } from '@pedro/types';
+import { createProfileSchema } from '@hopper/types';
 
 // Schema includes custom messages:
 // - "Full name must be at least 2 characters"
@@ -540,7 +540,7 @@ if (!result.success) {
 Create type guards for runtime checking:
 
 ```typescript
-import { OrderStatus, UserRole } from '@pedro/types';
+import { OrderStatus, UserRole } from '@hopper/types';
 
 // Type guard for order status
 function isPendingOrder(order: Order): boolean {
@@ -567,7 +567,7 @@ if (isStoreOwner(currentUser)) {
 Create custom types extending base types:
 
 ```typescript
-import { Product, Order } from '@pedro/types';
+import { Product, Order } from '@hopper/types';
 
 // Add computed properties
 interface ProductWithStock extends Product {
@@ -611,7 +611,7 @@ npm run dev
 ### 1. Validated API Wrapper
 
 ```typescript
-import { createOrderSchema, type Order } from '@pedro/types';
+import { createOrderSchema, type Order } from '@hopper/types';
 
 class OrderAPI {
   static async create(data: unknown): Promise<Order> {
@@ -632,7 +632,7 @@ class OrderAPI {
 
 ```typescript
 import { useState } from 'react';
-import { type CreateProductInput } from '@pedro/types';
+import { type CreateProductInput } from '@hopper/types';
 
 export function useProductForm() {
   const [formData, setFormData] = useState<Partial<CreateProductInput>>({
@@ -653,7 +653,7 @@ export function useProductForm() {
 ### 3. Enum to Options
 
 ```typescript
-import { OrderStatus } from '@pedro/types';
+import { OrderStatus } from '@hopper/types';
 
 // Convert enum to select options
 const orderStatusOptions = Object.entries(OrderStatus).map(([key, value]) => ({
@@ -691,7 +691,7 @@ if (!result.success) {
 
 **Solution:** Ensure package is installed and built:
 ```bash
-npm install @pedro/types
+npm install @hopper/types
 cd ../../packages/types && npm run build
 ```
 

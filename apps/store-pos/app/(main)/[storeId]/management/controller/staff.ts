@@ -1,6 +1,6 @@
 'use client';
 
-import { handleError, type ApiResult } from "@pedro/api";
+import { handleError, type ApiResult } from "@hopper/api";
 import { supabase } from "@/utils/supabase/client";
 import { type Profile, type Staff, type StaffStore } from "@/app/(main)/admin/management/controller/staffs";
 

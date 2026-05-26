@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { getAnalyticsOrders } from '@/services/orderService';
 import { getGlobalLowStock } from '@/services/inventoryService';
-import { OrderWithDetails } from '@pedro/types';
+import { OrderWithDetails } from '@hopper/types';
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { X, Tag, Loader2 } from 'lucide-react';
 import { createCategory } from '@/services/categoryService';
-import { handleError } from '@pedro/api';
+import { handleError } from '@hopper/api';
 
 interface AddCategoryModalProps {
     isOpen: boolean;

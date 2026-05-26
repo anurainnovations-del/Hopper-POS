@@ -11,7 +11,7 @@
     "test": "echo \"No tests configured yet\" && exit 0"
   },
   "dependencies": {
-    "@pedro/types": "*",
+    "@hopper/types": "*",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native-community/geolocation": "^3.4.0",
     "@react-native-masked-view/masked-view": "0.3.2",

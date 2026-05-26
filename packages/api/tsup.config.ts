@@ -5,5 +5,5 @@ export default {
   splitting: false,
   sourcemap: true,
   clean: true,
-  external: ['@supabase/supabase-js', '@pedro/types'],
+  external: ['@supabase/supabase-js', '@hopper/types'],
 };

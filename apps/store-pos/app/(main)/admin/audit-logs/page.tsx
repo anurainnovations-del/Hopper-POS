@@ -5,7 +5,7 @@ import { usePermission, PagePermissions } from '@/contexts/PermissionContext';
 import { fetchAuditLogs } from '@/services/auditService';
 import { getProfileById } from '@/services/profileService';
 import { supabase } from '@/utils/supabase/client';
-import type { AuditLog } from '@pedro/types';
+import type { AuditLog } from '@hopper/types';
 import {
     ScrollText, Search, Loader2, RefreshCw,
     Calendar, User, Database, Activity,

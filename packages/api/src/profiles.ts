@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Profile, CreateProfileInput, UpdateProfileInput } from '@pedro/types';
-import { createProfileSchema, updateProfileSchema } from '@pedro/types';
+import type { Profile, CreateProfileInput, UpdateProfileInput } from '@hopper/types';
+import { createProfileSchema, updateProfileSchema } from '@hopper/types';
 import { handleError, type ApiResult, requireAuth } from './utils';
 
 /**

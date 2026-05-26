@@ -1,9 +1,9 @@
 import { supabase } from '@/utils/supabase/client';
-import { createOrdersAPI } from '@pedro/api';
-import type { CreatePosOrderInput, UpdateOrderStatusInput } from '@pedro/types';
+import { createOrdersAPI } from '@hopper/api';
+import type { CreatePosOrderInput, UpdateOrderStatusInput } from '@hopper/types';
 import { logAudit } from '@/services/auditService';
 import { offlineSyncService } from './offlineSyncService';
-import { OrderStatus } from "@pedro/types"
+import { OrderStatus } from "@hopper/types"
 import { AUDIT_ACTIONS, AUDIT_TABLES } from '@/constants/audit';
 
 const ordersApi = createOrdersAPI(supabase);
@@ -20,7 +20,7 @@ export async function createPosOrder(input: CreatePosOrderInput) {
                 id: `offline_temp_${Date.now()}`,
                 order_number: `OFFV-${Date.now().toString().slice(-4)}`,
                 status: OrderStatus.CONFIRMED,
-            } as unknown as import('@pedro/types').Order
+            } as unknown as import('@hopper/types').Order
         };
     }
 

@@ -6,9 +6,9 @@ Quick reference for integrating UI packages across the project.
 
 | Package | Platform | Used In | Tech Stack |
 |---------|----------|---------|------------|
-| `@pedro/ui-web` | Web | store-pos | React + Next.js + Tailwind CSS |
-| `@pedro/ui-native` | Mobile | customer-app, rider-app | React Native + StyleSheet |
-| `@pedro/types` | Universal | All apps | TypeScript + Zod |
+| `@hopper/ui-web` | Web | store-pos | React + Next.js + Tailwind CSS |
+| `@hopper/ui-native` | Mobile | customer-app, rider-app | React Native + StyleSheet |
+| `@hopper/types` | Universal | All apps | TypeScript + Zod |
 
 ## Quick Start
 
@@ -16,7 +16,7 @@ Quick reference for integrating UI packages across the project.
 
 ```bash
 cd apps/store-pos
-npm install @pedro/ui-web @pedro/types
+npm install @hopper/ui-web @hopper/types
 ```
 
 Update `tailwind.config.ts`:
@@ -29,7 +29,7 @@ content: [
 
 Import and use:
 ```tsx
-import { Button, Input, Card } from '@pedro/ui-web';
+import { Button, Input, Card } from '@hopper/ui-web';
 ```
 
 📖 **Full Guide:** [INTEGRATION_UI_WEB.md](./INTEGRATION_UI_WEB.md)
@@ -38,12 +38,12 @@ import { Button, Input, Card } from '@pedro/ui-web';
 
 ```bash
 cd apps/customer-app
-npm install @pedro/ui-native @pedro/types
+npm install @hopper/ui-native @hopper/types
 ```
 
 Import and use:
 ```tsx
-import { Button, Input, Card } from '@pedro/ui-native';
+import { Button, Input, Card } from '@hopper/ui-native';
 ```
 
 📖 **Full Guide:** [INTEGRATION_UI_NATIVE.md](./INTEGRATION_UI_NATIVE.md)
@@ -115,14 +115,14 @@ import { Button, Input, Card } from '@pedro/ui-native';
 
 ## Form Integration
 
-Both packages work seamlessly with `react-hook-form` and `@pedro/types`:
+Both packages work seamlessly with `react-hook-form` and `@hopper/types`:
 
 **Web Example:**
 ```tsx
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createProductSchema } from '@pedro/types';
-import { Input, Button } from '@pedro/ui-web';
+import { createProductSchema } from '@hopper/types';
+import { Input, Button } from '@hopper/ui-web';
 
 const { register, handleSubmit, formState: { errors } } = useForm({
   resolver: zodResolver(createProductSchema),
@@ -136,8 +136,8 @@ const { register, handleSubmit, formState: { errors } } = useForm({
 ```tsx
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createProductSchema } from '@pedro/types';
-import { Input, Button } from '@pedro/ui-native';
+import { createProductSchema } from '@hopper/types';
+import { Input, Button } from '@hopper/ui-native';
 
 const { control, handleSubmit, formState: { errors } } = useForm({
   resolver: zodResolver(createProductSchema),
@@ -226,9 +226,9 @@ packages/
 └── ui-native/       # Native UI components (React Native)
 
 apps/
-├── store-pos/       # Next.js POS app → uses @pedro/ui-web
-├── customer-app/    # React Native customer app → uses @pedro/ui-native
-└── rider-app/       # React Native rider app → uses @pedro/ui-native
+├── store-pos/       # Next.js POS app → uses @hopper/ui-web
+├── customer-app/    # React Native customer app → uses @hopper/ui-native
+└── rider-app/       # React Native rider app → uses @hopper/ui-native
 ```
 
 ## Package Dependencies
@@ -237,16 +237,16 @@ apps/
 // apps/store-pos/package.json
 {
   "dependencies": {
-    "@pedro/ui-web": "workspace:*",
-    "@pedro/types": "workspace:*"
+    "@hopper/ui-web": "workspace:*",
+    "@hopper/types": "workspace:*"
   }
 }
 
 // apps/customer-app/package.json
 {
   "dependencies": {
-    "@pedro/ui-native": "workspace:*",
-    "@pedro/types": "workspace:*"
+    "@hopper/ui-native": "workspace:*",
+    "@hopper/types": "workspace:*"
   }
 }
 ```
@@ -260,9 +260,9 @@ Ensure your apps can resolve package types:
 {
   "compilerOptions": {
     "paths": {
-      "@pedro/ui-web": ["../../packages/ui-web/src"],
-      "@pedro/ui-native": ["../../packages/ui-native/src"],
-      "@pedro/types": ["../../packages/types/src"]
+      "@hopper/ui-web": ["../../packages/ui-web/src"],
+      "@hopper/ui-native": ["../../packages/ui-native/src"],
+      "@hopper/types": ["../../packages/types/src"]
     }
   }
 }

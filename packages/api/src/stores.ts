@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Store, StoreWithOwner, CreateStoreInput, UpdateStoreInput } from '@pedro/types';
-import { createStoreSchema, updateStoreSchema } from '@pedro/types';
+import type { Store, StoreWithOwner, CreateStoreInput, UpdateStoreInput } from '@hopper/types';
+import { createStoreSchema, updateStoreSchema } from '@hopper/types';
 import { handleError, type ApiResult, requireAuth } from './utils';
 
 /**

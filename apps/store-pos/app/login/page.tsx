@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
-import { isAdminRole } from '@pedro/types';
+import { isAdminRole } from '@hopper/types';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/utils/supabase/client';
 

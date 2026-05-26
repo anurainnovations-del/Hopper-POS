@@ -1,7 +1,7 @@
-import { handleError, type ApiResult } from "@pedro/api";
+import { handleError, type ApiResult } from "@hopper/api";
 import { supabase } from "@/utils/supabase/client";
 import { RolePermissions } from "@/contexts/PermissionContext";
-import { type Store } from "@pedro/types";
+import { type Store } from "@hopper/types";
 import { fetchRoles } from "../../roles/controller/roles";
 
 export interface Profile {

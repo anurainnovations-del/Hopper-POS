@@ -1,5 +1,5 @@
 import { supabase } from "@/utils/supabase/client";
-import { ApiResult, handleError } from "@pedro/api";
+import { ApiResult, handleError } from "@hopper/api";
 
 /**
  * Checks if a staff invitation exists by ID and is not yet expired.

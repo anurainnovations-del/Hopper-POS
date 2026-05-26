@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { canAccessPOS, isAdminRole } from '@pedro/types';
+import { canAccessPOS, isAdminRole } from '@hopper/types';
 
 export default function Home() {
   const { isAuthenticated, loading, profile, currentStore } = useAuth();

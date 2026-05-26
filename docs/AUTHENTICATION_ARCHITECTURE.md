@@ -10,7 +10,7 @@ This document outlines the recommended authentication architecture for Pedro's R
 
 ### Infrastructure
 - ✅ **Supabase configured** - Backend authentication ready
-- ✅ **API package exists** - `@pedro/api` with `createProfilesAPI`
+- ✅ **API package exists** - `@hopper/api` with `createProfilesAPI`
 - ✅ **User roles defined** - CUSTOMER, STORE_OWNER, RIDER, ADMIN in types
 - ✅ **Environment variables** - Supabase URL and keys configured
 
@@ -137,7 +137,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 ```typescript
 // apps/customer-app/src/types/auth.types.ts
 import type { User, Session } from '@supabase/supabase-js';
-import type { Profile, UserRole } from '@pedro/types';
+import type { Profile, UserRole } from '@hopper/types';
 
 export interface AuthState {
   user: User | null;
@@ -176,7 +176,7 @@ export interface AuthResult {
 // apps/customer-app/src/services/auth.service.ts
 import { supabase } from '@/lib/supabase';
 import type { SignUpData, AuthResult } from '@/types/auth.types';
-import type { UserRole } from '@pedro/types';
+import type { UserRole } from '@hopper/types';
 
 export const authService = {
   /**
@@ -357,7 +357,7 @@ export const authService = {
 // apps/customer-app/src/contexts/AuthContext.tsx
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { User, Session } from '@supabase/supabase-js';
-import type { Profile } from '@pedro/types';
+import type { Profile } from '@hopper/types';
 import { supabase } from '@/lib/supabase';
 import { authService } from '@/services/auth.service';
 import type { AuthContextValue, AuthState, SignUpData, AuthResult } from '@/types/auth.types';
@@ -601,7 +601,7 @@ import React, { useState } from 'react';
 import { View, Alert } from 'react-native';
 import { InputField, Button, CheckBox } from '../components';
 import { useAuth } from '@/contexts/AuthContext';
-import { UserRole } from '@pedro/types';
+import { UserRole } from '@hopper/types';
 
 export const RegisterScreen: React.FC = () => {
   const [fullName, setFullName] = useState('');
@@ -830,7 +830,7 @@ export const config = {
 import { createContext, useContext, useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import type { User, Session } from '@supabase/supabase-js';
-import type { Profile } from '@pedro/types';
+import type { Profile } from '@hopper/types';
 
 interface AuthContextType {
   user: User | null;
@@ -927,7 +927,7 @@ export const useAuth = () => {
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { Button, Input } from '@pedro/ui-web';
+import { Button, Input } from '@hopper/ui-web';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -1080,7 +1080,7 @@ CREATE POLICY "Admins can view all profiles"
 import { useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNavigation } from '@react-navigation/native';
-import type { UserRole } from '@pedro/types';
+import type { UserRole } from '@hopper/types';
 
 export function useRequireRole(allowedRoles: UserRole[]) {
   const { profile, isAuthenticated } = useAuth();

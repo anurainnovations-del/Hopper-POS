@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import type { Profile } from '@pedro/types';
+import type { Profile } from '@hopper/types';
 import * as ImagePicker from 'expo-image-picker';
 import { decode } from 'base64-arraybuffer';
 import { Platform } from 'react-native';

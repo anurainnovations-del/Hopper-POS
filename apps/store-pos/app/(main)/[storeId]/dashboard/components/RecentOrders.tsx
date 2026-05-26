@@ -1,7 +1,7 @@
 'use client';
 
 import { ShoppingBag, Clock, CheckCircle, XCircle } from 'lucide-react';
-import type { Order } from '@pedro/types';
+import type { Order } from '@hopper/types';
 
 interface RecentOrdersProps {
     orders: Order[];

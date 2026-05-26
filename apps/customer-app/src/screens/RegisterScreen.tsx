@@ -17,7 +17,7 @@ import { Button, CheckBox, InputField } from "../components";
 import { User, Mail, Phone, Lock } from "lucide-react-native";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/contexts/AuthContext';
-import { UserRole } from '@pedro/types';
+import { UserRole } from '@hopper/types';
 import type { AuthStackParamList } from '@/navigation/types';
 
 type RegisterScreenNavigationProp = NativeStackNavigationProp<

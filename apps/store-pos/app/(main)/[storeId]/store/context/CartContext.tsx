@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useCallback, useRef, ReactNode, useEffect } from "react";
 import { getStoreIngredients } from "@/services/inventoryService";
-import type { IngredientInventory, ProductRecipe } from "@pedro/types";
+import type { IngredientInventory, ProductRecipe } from "@hopper/types";
 import { useAuth } from "@/contexts/AuthContext";
 
 export interface SelectedModifier {

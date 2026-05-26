@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import type { RawIngredient } from '@pedro/types';
+import type { RawIngredient } from '@hopper/types';
 import { Plus, Search, Beaker, Edit2, Trash2, Loader2, Package } from 'lucide-react';
 import { getGlobalIngredients, createGlobalIngredient, updateGlobalIngredient, deleteGlobalIngredient } from '@/services/inventoryService';
 import AdminIngredientModal from './components/AdminIngredientModal';

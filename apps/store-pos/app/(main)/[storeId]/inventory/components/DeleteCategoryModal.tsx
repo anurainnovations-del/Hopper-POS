@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { X, Trash2, Loader2, AlertTriangle } from 'lucide-react';
-import type { ProductCategory } from '@pedro/types';
+import type { ProductCategory } from '@hopper/types';
 import { deleteCategory, getCategoryColor } from '@/services/categoryService';
-import { handleError } from '@pedro/api';
+import { handleError } from '@hopper/api';
 
 interface DeleteCategoryModalProps {
     isOpen: boolean;

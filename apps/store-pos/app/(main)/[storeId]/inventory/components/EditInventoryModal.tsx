@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { X, Save, Loader2, Package, Minus, Plus, Beaker } from 'lucide-react';
-import type { ProductWithInventory } from '@pedro/types';
+import type { ProductWithInventory } from '@hopper/types';
 import { getCategoryColor } from '@/services/categoryService';
-import { handleError } from '@pedro/api';
+import { handleError } from '@hopper/api';
 
 interface EditInventoryModalProps {
     product: ProductWithInventory;

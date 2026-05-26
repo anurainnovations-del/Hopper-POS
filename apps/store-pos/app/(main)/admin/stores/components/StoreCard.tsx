@@ -1,6 +1,6 @@
 'use client';
 
-import type { Store, StoreCategory } from '@pedro/types';
+import type { Store, StoreCategory } from '@hopper/types';
 import { Edit, Trash2, Eye, MapPin, Calendar, Store as StoreIcon, CheckCircle, XCircle, Tag } from 'lucide-react';
 import Image from 'next/image';
 

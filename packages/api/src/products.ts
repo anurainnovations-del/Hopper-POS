@@ -1,6 +1,6 @@
 import { SupabaseClient } from '@supabase/supabase-js';
-import type { Product, CreateProductInput, UpdateProductInput, ProductWithInventory, ProductRecipe, CreateProductRecipeInput, RawIngredient } from '@pedro/types';
-import { createProductSchema, updateProductSchema } from '@pedro/types';
+import type { Product, CreateProductInput, UpdateProductInput, ProductWithInventory, ProductRecipe, CreateProductRecipeInput, RawIngredient } from '@hopper/types';
+import { createProductSchema, updateProductSchema } from '@hopper/types';
 import { handleError, type ApiResult, type PaginationOptions, getPaginationRange } from './utils';
 
 const PRODUCTS_BUCKET = 'product-image';

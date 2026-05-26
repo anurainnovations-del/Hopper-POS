@@ -24,7 +24,7 @@ import { MainStackParamList } from "@/navigation/types";
 import { locationService } from "@/services/location.service";
 import { haversineDistanceKm, pointToCoordinates } from "@/utils/geo";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { StoreCategory } from "@pedro/types";
+import type { StoreCategory } from "@hopper/types";
 
 interface StoreItem {
   id: string;

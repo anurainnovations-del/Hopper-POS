@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
-import { isAdminRole } from '@pedro/types';
+import { isAdminRole } from '@hopper/types';
 
 import DrawerProvider from '@/components/DrawerProvider';
 import TopBar from '@/components/TopBar';

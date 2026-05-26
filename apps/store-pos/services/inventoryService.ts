@@ -1,6 +1,6 @@
-import { createInventoryAPI, createProductsAPI, createIngredientsAPI } from '@pedro/api';
+import { createInventoryAPI, createProductsAPI, createIngredientsAPI } from '@hopper/api';
 import { supabase } from '@/utils/supabase/client';
-import type { CreateProductRecipeInput } from '@pedro/types';
+import type { CreateProductRecipeInput } from '@hopper/types';
 import { logAudit } from '@/services/auditService';
 import { AUDIT_ACTIONS, AUDIT_TABLES } from '@/constants/audit';
 

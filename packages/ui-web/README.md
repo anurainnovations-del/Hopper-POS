@@ -1,13 +1,13 @@
-# @pedro/ui-web
+# @hopper/ui-web
 
 Web UI components for Pedro's Roving Market built with React, TypeScript, and Tailwind CSS.
 
 ## Installation
 
 ```bash
-npm install @pedro/ui-web
+npm install @hopper/ui-web
 # or
-yarn add @pedro/ui-web
+yarn add @hopper/ui-web
 ```
 
 ## Setup
@@ -35,7 +35,7 @@ export default config;
 ### Button
 
 ```tsx
-import { Button } from '@pedro/ui-web';
+import { Button } from '@hopper/ui-web';
 
 <Button variant="default">Click me</Button>
 <Button variant="destructive" size="lg">Delete</Button>
@@ -50,7 +50,7 @@ import { Button } from '@pedro/ui-web';
 ### Input
 
 ```tsx
-import { Input } from '@pedro/ui-web';
+import { Input } from '@hopper/ui-web';
 
 <Input 
   label="Email" 
@@ -68,7 +68,7 @@ import { Input } from '@pedro/ui-web';
 ### Textarea
 
 ```tsx
-import { Textarea } from '@pedro/ui-web';
+import { Textarea } from '@hopper/ui-web';
 
 <Textarea 
   label="Description" 
@@ -92,7 +92,7 @@ import {
   CardDescription, 
   CardContent, 
   CardFooter 
-} from '@pedro/ui-web';
+} from '@hopper/ui-web';
 
 <Card>
   <CardHeader>
@@ -111,7 +111,7 @@ import {
 ### Badge
 
 ```tsx
-import { Badge } from '@pedro/ui-web';
+import { Badge } from '@hopper/ui-web';
 
 <Badge>Default</Badge>
 <Badge variant="secondary">Secondary</Badge>
@@ -126,7 +126,7 @@ import { Badge } from '@pedro/ui-web';
 ### cn (className merger)
 
 ```tsx
-import { cn } from '@pedro/ui-web';
+import { cn } from '@hopper/ui-web';
 
 <div className={cn('base-class', condition && 'conditional-class', className)} />
 ```

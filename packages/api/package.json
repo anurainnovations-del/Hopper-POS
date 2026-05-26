@@ -1,5 +1,5 @@
 {
-  "name": "@pedro/api",
+  "name": "@hopper/api",
   "version": "0.1.0",
   "description": "Type-safe Supabase API wrapper for Hopper POS",
   "main": "./dist/index.js",
@@ -18,7 +18,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@pedro/types": "file:../types",
+    "@hopper/types": "file:../types",
     "@supabase/supabase-js": "^2.47.10"
   },
   "devDependencies": {

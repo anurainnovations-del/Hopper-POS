@@ -8,7 +8,7 @@ import EmptyOrderIllustration from "@/components/illustrations/EmptyOrder";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { createPosOrder } from "@/services/orderService";
-import { PaymentMethod } from "@pedro/types";
+import { PaymentMethod } from "@hopper/types";
 import { Loader2, AlertTriangle, ShoppingBag, Trash2, UtensilsCrossed, PackageOpen } from "lucide-react";
 import ReceiptModal from "@/components/ReceiptModal";
 import type { ReceiptData } from "@/components/ReceiptModal";

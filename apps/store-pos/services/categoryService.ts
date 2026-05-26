@@ -1,5 +1,5 @@
 import { supabase } from '@/utils/supabase/client';
-import type { ProductCategory } from '@pedro/types';
+import type { ProductCategory } from '@hopper/types';
 
 // Predefined colors for categories
 const CATEGORY_COLORS = [

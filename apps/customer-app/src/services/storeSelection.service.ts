@@ -1,4 +1,4 @@
-import type { Store } from "@pedro/types";
+import type { Store } from "@hopper/types";
 import {
   findNearestStore,
   getStoreCoordinates,

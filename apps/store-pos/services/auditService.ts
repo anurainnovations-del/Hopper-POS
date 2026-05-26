@@ -1,6 +1,6 @@
-import { createAuditLogAPI } from '@pedro/api';
-import type { CreateAuditLogInput, AuditLog } from '@pedro/types';
-import type { ApiResult } from '@pedro/api';
+import { createAuditLogAPI } from '@hopper/api';
+import type { CreateAuditLogInput, AuditLog } from '@hopper/types';
+import type { ApiResult } from '@hopper/api';
 import { supabase } from '@/utils/supabase/client';
 
 const auditAPI = createAuditLogAPI(supabase);

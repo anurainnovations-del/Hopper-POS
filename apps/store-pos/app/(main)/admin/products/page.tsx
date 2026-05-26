@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { ProductCategory, ProductWithInventory } from '@pedro/types';
+import type { ProductCategory, ProductWithInventory } from '@hopper/types';
 import {
     Plus,
     Search,

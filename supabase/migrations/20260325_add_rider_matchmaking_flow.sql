@@ -135,7 +135,7 @@ USING (
     SELECT 1
     FROM public.profiles p
     WHERE p.id = auth.uid()
-      AND upper(coalesce(p.role, '')) = 'RIDER'
+      AND upper(coalesce(p.role::text, '')) = 'RIDER'
   )
 );
 
@@ -164,7 +164,7 @@ USING (
     SELECT 1
     FROM public.profiles p
     WHERE p.id = auth.uid()
-      AND upper(coalesce(p.role, '')) = 'RIDER'
+      AND upper(coalesce(p.role::text, '')) = 'RIDER'
   )
 )
 WITH CHECK (

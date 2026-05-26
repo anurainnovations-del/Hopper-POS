@@ -26,7 +26,7 @@ import {
 	Wallet,
 } from "lucide-react";
 import { PagePermissions } from "@/contexts/PermissionContext";
-import { isAdminRole } from '@pedro/types';
+import { isAdminRole } from '@hopper/types';
 import { usePermission } from "@/contexts/PermissionContext";
 import { toggleStoreOpen } from "@/services/storeService";
 

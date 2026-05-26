@@ -1,5 +1,5 @@
 import type { User, Session } from '@supabase/supabase-js';
-import type { Profile, UserRole } from '@pedro/types';
+import type { Profile, UserRole } from '@hopper/types';
 
 export interface AuthState {
   user: User | null;

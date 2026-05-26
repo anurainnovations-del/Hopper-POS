@@ -1,6 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import type { SignUpData, AuthResult } from '@/types/auth.types';
-import { UserRole, type Profile } from '@pedro/types';
+import { UserRole, type Profile } from '@hopper/types';
 
 const CALLBACK_BASE_URL = 'https://pedrosroving.auvfoodsinc.com';
 const EMAIL_VERIFIED_REDIRECT_URL =

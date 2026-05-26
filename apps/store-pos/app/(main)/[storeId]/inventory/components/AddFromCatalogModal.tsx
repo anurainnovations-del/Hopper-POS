@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import { X, Search, Plus, Check, Package, Loader2 } from 'lucide-react';
-import type { ProductWithInventory, ProductCategory } from '@pedro/types';
+import type { ProductWithInventory, ProductCategory } from '@hopper/types';
 import { getAllProducts, addProductToStore } from '@/services/inventoryService';
 import { getCategories, getCategoryColor } from '@/services/categoryService';
-import { handleError } from '@pedro/api';
+import { handleError } from '@hopper/api';
 
 interface AddFromCatalogModalProps {
     storeId: string;

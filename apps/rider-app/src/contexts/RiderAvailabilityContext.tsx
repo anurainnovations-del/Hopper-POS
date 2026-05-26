@@ -6,7 +6,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { OrderStatus, RiderStatus } from "@pedro/types";
+import { OrderStatus, RiderStatus } from "@hopper/types";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 

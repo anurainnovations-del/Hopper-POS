@@ -118,7 +118,7 @@ WITH rider_metadata AS (
   JOIN public.profiles p
     ON p.id = u.id
   WHERE upper(coalesce(u.raw_user_meta_data->>'role', '')) = 'RIDER'
-    AND upper(coalesce(p.role, '')) = 'RIDER'
+    AND upper(coalesce(p.role::text, '')) = 'RIDER'
 )
 INSERT INTO public.riders (
   user_id,

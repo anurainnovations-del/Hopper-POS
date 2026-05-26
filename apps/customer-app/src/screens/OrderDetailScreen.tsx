@@ -24,7 +24,7 @@ import {
 } from 'lucide-react-native';
 import { supabase } from '@/lib/supabase';
 import { MainStackParamList } from '@/navigation/types';
-import { OrderStatus } from '@pedro/types';
+import { OrderStatus } from '@hopper/types';
 
 type OrderDetailRouteProp = RouteProp<MainStackParamList, 'OrderDetail'>;
 

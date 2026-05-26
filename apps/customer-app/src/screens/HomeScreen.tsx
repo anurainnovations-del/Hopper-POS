@@ -30,8 +30,8 @@ import {
   createHomeAPI,
   type HomeOrderCountRow,
   type HomeOrderItemRow,
-} from "@pedro/api";
-import type { Store } from "@pedro/types";
+} from "@hopper/api";
+import type { Store } from "@hopper/types";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { MainStackParamList } from "@/navigation/types";

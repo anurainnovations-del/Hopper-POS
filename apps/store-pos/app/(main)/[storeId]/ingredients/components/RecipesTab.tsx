@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import { getProductsWithInventory, getProductRecipe, setProductRecipe, getGlobalIngredients, addIngredientToStore, getStoreIngredients } from '@/services/inventoryService';
-import type { ProductWithInventory, RawIngredient } from '@pedro/types';
+import type { ProductWithInventory, RawIngredient } from '@hopper/types';
 import CustomSelect from '@/components/CustomSelect';
 import { Loader2, Plus, Save, Trash2, Box, Beaker, Package } from 'lucide-react';
 

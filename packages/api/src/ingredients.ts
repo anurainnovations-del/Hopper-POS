@@ -6,8 +6,8 @@ import type {
     IngredientInventory,
     IngredientUsageLog,
     CreateBatchUsageLogInput,
-} from '@pedro/types';
-import { createRawIngredientSchema, createBatchUsageLogSchema } from '@pedro/types';
+} from '@hopper/types';
+import { createRawIngredientSchema, createBatchUsageLogSchema } from '@hopper/types';
 import { handleError, type ApiResult } from './utils';
 
 export function createIngredientsAPI(supabase: SupabaseClient) {

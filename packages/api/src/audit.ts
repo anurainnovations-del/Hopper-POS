@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { AuditLog, CreateAuditLogInput } from '@pedro/types';
+import type { AuditLog, CreateAuditLogInput } from '@hopper/types';
 import { handleError, type ApiResult } from './utils';
 
 export interface AuditLogFilters {

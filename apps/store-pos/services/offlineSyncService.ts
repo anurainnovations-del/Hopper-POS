@@ -1,4 +1,4 @@
-import type { CreatePosOrderInput } from '@pedro/types';
+import type { CreatePosOrderInput } from '@hopper/types';
 
 const OFFLINE_ORDERS_KEY = 'PEDRO_OFFLINE_ORDERS';
 

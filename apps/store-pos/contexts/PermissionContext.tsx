@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { supabase } from '@/utils/supabase/client';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { handleError, type ApiResult } from '@pedro/api';
+import { handleError, type ApiResult } from '@hopper/api';
 
 export enum PagePermissions {
   DASHBOARD = "DASHBOARD",

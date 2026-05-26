@@ -14,7 +14,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import type { StoreCategory } from "@pedro/types";
+import type { StoreCategory } from "@hopper/types";
 import ImagePicker from "@/components/ImagePicker";
 import GoogleMapCenterPicker, {
   type MapCoordinates,

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { getStoreOrders } from '@/services/orderService';
-import type { Order } from '@pedro/types';
+import type { Order } from '@hopper/types';
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 

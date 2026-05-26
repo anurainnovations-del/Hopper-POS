@@ -1,10 +1,10 @@
-# @pedro/api
+# @hopper/api
 
 Type-safe Supabase API wrapper for Pedro's Roving Market. Works seamlessly with both **Next.js** and **React Native**.
 
 ## Features
 
-- ✅ **Type-safe** - Full TypeScript support with `@pedro/types`
+- ✅ **Type-safe** - Full TypeScript support with `@hopper/types`
 - ✅ **Validated** - Automatic Zod validation on all mutations
 - ✅ **Consistent** - Same API across web and mobile
 - ✅ **Error handling** - Standardized error responses
@@ -14,7 +14,7 @@ Type-safe Supabase API wrapper for Pedro's Roving Market. Works seamlessly with 
 ## Installation
 
 ```bash
-npm install @pedro/api @pedro/types @supabase/supabase-js
+npm install @hopper/api @hopper/types @supabase/supabase-js
 ```
 
 ## Quick Start
@@ -39,7 +39,7 @@ import {
   createStoresAPI,
   createProfilesAPI,
   createRidersAPI
-} from '@pedro/api';
+} from '@hopper/api';
 
 // Create API instances
 const productsAPI = createProductsAPI(supabase);
@@ -248,7 +248,7 @@ const page2 = await ordersAPI.getAll({
 
 ## Automatic Validation
 
-All create/update methods automatically validate input with Zod schemas from `@pedro/types`:
+All create/update methods automatically validate input with Zod schemas from `@hopper/types`:
 
 ```typescript
 // This will throw a validation error
@@ -267,9 +267,9 @@ Create a reusable hook:
 ```typescript
 // hooks/useProducts.ts
 import { useState, useEffect } from 'react';
-import { createProductsAPI } from '@pedro/api';
+import { createProductsAPI } from '@hopper/api';
 import { supabase } from '@/lib/supabase';
-import type { Product } from '@pedro/types';
+import type { Product } from '@hopper/types';
 
 export function useProducts(storeId: string) {
   const [products, setProducts] = useState<Product[]>([]);
@@ -302,7 +302,7 @@ Works identically:
 
 ```typescript
 import { createClient } from '@supabase/supabase-js';
-import { createProductsAPI } from '@pedro/api';
+import { createProductsAPI } from '@hopper/api';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const productsAPI = createProductsAPI(supabase);

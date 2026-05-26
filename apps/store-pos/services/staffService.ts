@@ -1,8 +1,8 @@
-import { type ApiResult } from "@pedro/api";
+import { type ApiResult } from "@hopper/api";
 import { supabase } from "@/utils/supabase/client";
 import { type Profile, type Staff } from "@/app/(main)/admin/management/controller/staffs";
-import { createStaffAPI } from "@pedro/api";
-import { type Staff as ApiStaff } from "@pedro/types";
+import { createStaffAPI } from "@hopper/api";
+import { type Staff as ApiStaff } from "@hopper/types";
 
 const staffAPI = createStaffAPI(supabase);
 
@@ -85,7 +85,7 @@ export async function createStoreStaff(params: {
 export async function editStoreStaff(newProfile: Profile): Promise<ApiResult<Staff>> {
     // Cast local Profile to API Profile if needed.
     // The API expects a Profile object which has the same structure.
-    const result = await staffAPI.editStoreStaff(newProfile as unknown as import("@pedro/types").Profile);
+    const result = await staffAPI.editStoreStaff(newProfile as unknown as import("@hopper/types").Profile);
 
     if (!result.success) {
         return { success: false, error: result.error };

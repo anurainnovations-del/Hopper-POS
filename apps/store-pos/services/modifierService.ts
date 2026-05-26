@@ -1,6 +1,6 @@
-import { createModifiersAPI } from '@pedro/api';
-import type { ModifierGroup, Modifier } from '@pedro/types';
-import type { ApiResult } from '@pedro/api';
+import { createModifiersAPI } from '@hopper/api';
+import type { ModifierGroup, Modifier } from '@hopper/types';
+import type { ApiResult } from '@hopper/api';
 import { supabase } from '@/utils/supabase/client';
 import { logAudit } from './auditService';
 import { AUDIT_ACTIONS, AUDIT_TABLES } from '@/constants/audit';

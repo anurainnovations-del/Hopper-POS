@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { supabase } from '@/utils/supabase/client';
 import { useAuth } from './AuthContext';
 import { usePathname } from 'next/navigation';
-import { isAdminRole } from '@pedro/types';
+import { isAdminRole } from '@hopper/types';
 
 export interface StockNotification {
     id: string;

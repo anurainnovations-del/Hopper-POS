@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { X, Save, Loader2, Beaker } from 'lucide-react';
-import type { RawIngredient, IngredientInventory } from '@pedro/types';
+import type { RawIngredient, IngredientInventory } from '@hopper/types';
 
 const UNITS = ['pcs', 'kg', 'g', 'L', 'ml', 'cups', 'tbsp', 'tsp', 'oz', 'lbs'];
 

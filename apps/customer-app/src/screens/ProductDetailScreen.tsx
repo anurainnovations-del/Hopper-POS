@@ -16,8 +16,8 @@ import { supabase } from "@/lib/supabase";
 import { useCart } from "@/contexts/CartContext";
 import type { MainStackParamList } from "@/navigation/types";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { createModifiersAPI } from "@pedro/api";
-import { type Modifier, type ModifierGroup } from "@pedro/types";
+import { createModifiersAPI } from "@hopper/api";
+import { type Modifier, type ModifierGroup } from "@hopper/types";
 
 type ProductDetailRouteProp = RouteProp<MainStackParamList, "ProductDetail">;
 type ProductDetailNavigationProp =

@@ -8,7 +8,7 @@ import {
   FilterX, Store as StoreIcon, CheckCircle,
   XCircle, Clock, Shield, Loader2,
 } from "lucide-react";
-import { UserRole } from "@pedro/types";
+import { UserRole } from "@hopper/types";
 import CustomSelect from '@/components/CustomSelect';
 import {
   type Profile,

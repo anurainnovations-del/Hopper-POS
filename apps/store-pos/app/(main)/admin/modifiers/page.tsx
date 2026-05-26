@@ -12,7 +12,7 @@ import {
     deleteModifier,
     toggleModifierAvailability,
 } from '@/services/modifierService';
-import type { ModifierGroup, Modifier } from '@pedro/types';
+import type { ModifierGroup, Modifier } from '@hopper/types';
 import {
     Loader2, Plus, Trash2, Pencil, X, Check,
     ChevronRight, ToggleLeft, ToggleRight, SlidersHorizontal,

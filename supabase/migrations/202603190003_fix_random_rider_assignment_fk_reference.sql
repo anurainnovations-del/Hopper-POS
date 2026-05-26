@@ -27,7 +27,7 @@ BEGIN
       SELECT 1
       FROM public.profiles p
       WHERE p.id = r.user_id
-        AND upper(coalesce(p.role, '')) = 'RIDER'
+        AND upper(coalesce(p.role::text, '')) = 'RIDER'
     )
   ORDER BY random()
   LIMIT 1;
@@ -63,7 +63,7 @@ USING (
     SELECT 1
     FROM public.profiles p
     WHERE p.id = auth.uid()
-      AND upper(coalesce(p.role, '')) = 'RIDER'
+      AND upper(coalesce(p.role::text, '')) = 'RIDER'
   )
 );
 
@@ -84,7 +84,7 @@ USING (
     SELECT 1
     FROM public.profiles p
     WHERE p.id = auth.uid()
-      AND upper(coalesce(p.role, '')) = 'RIDER'
+      AND upper(coalesce(p.role::text, '')) = 'RIDER'
   )
 )
 WITH CHECK (

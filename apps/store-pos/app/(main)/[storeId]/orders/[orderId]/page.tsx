@@ -21,9 +21,9 @@ import {
   ShoppingBag,
   Hash,
 } from "lucide-react";
-import type { OrderWithDetails, UpdateOrderStatusInput } from "@pedro/types";
-import { OrderStatus, OrderType } from "@pedro/types";
-import { handleError } from "@pedro/api";
+import type { OrderWithDetails, UpdateOrderStatusInput } from "@hopper/types";
+import { OrderStatus, OrderType } from "@hopper/types";
+import { handleError } from "@hopper/api";
 
 export default function OrderDetailPage() {
   const params = useParams();

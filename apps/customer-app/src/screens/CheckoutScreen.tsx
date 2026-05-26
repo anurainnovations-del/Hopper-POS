@@ -21,8 +21,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/lib/supabase";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { DeliveryAddressDraft, MainStackParamList } from "@/navigation/types";
-import { createOrdersAPI } from "@pedro/api";
-import { PaymentMethod } from "@pedro/types";
+import { createOrdersAPI } from "@hopper/api";
+import { PaymentMethod } from "@hopper/types";
 import { deliveryAddressService } from "@/services/deliveryAddress.service";
 
 const STATUS_SEARCHING_RIDER = "SEARCHING_RIDER";

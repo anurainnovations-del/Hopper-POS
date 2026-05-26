@@ -1,13 +1,13 @@
-# @pedro/types
+# @hopper/types
 
 Shared TypeScript types and Zod validation schemas for Pedro's Roving Market.
 
 ## Installation
 
 ```bash
-npm install @pedro/types
+npm install @hopper/types
 # or
-yarn add @pedro/types
+yarn add @hopper/types
 ```
 
 ## Usage
@@ -21,7 +21,7 @@ import {
   Store,
   OrderStatus,
   UserRole 
-} from '@pedro/types';
+} from '@hopper/types';
 
 const order: Order = {
   id: '123',
@@ -38,7 +38,7 @@ import {
   createOrderSchema,
   createProductSchema,
   CreateOrderInput 
-} from '@pedro/types';
+} from '@hopper/types';
 
 // Validate data
 const orderData: CreateOrderInput = {
@@ -75,7 +75,7 @@ if (result.success) {
 ```typescript
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createProductSchema, CreateProductInput } from '@pedro/types';
+import { createProductSchema, CreateProductInput } from '@hopper/types';
 
 function ProductForm() {
   const { register, handleSubmit } = useForm<CreateProductInput>({

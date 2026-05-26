@@ -1,6 +1,6 @@
-import { createProfilesAPI } from '@pedro/api';
+import { createProfilesAPI } from '@hopper/api';
 import { supabase } from '@/utils/supabase/client';
-import type { UpdateProfileInput } from '@pedro/types';
+import type { UpdateProfileInput } from '@hopper/types';
 
 const profilesApi = createProfilesAPI(supabase);
 

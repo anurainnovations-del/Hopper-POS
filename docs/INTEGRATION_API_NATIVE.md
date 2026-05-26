@@ -1,12 +1,12 @@
-# Integration Guide: @pedro/api (React Native)
+# Integration Guide: @hopper/api (React Native)
 
-Complete guide to integrating the `@pedro/api` package in your React Native applications (customer-app, rider-app).
+Complete guide to integrating the `@hopper/api` package in your React Native applications (customer-app, rider-app).
 
 ## Step 1: Installation
 
 ```bash
 cd apps/customer-app
-npm install @pedro/api @pedro/types @supabase/supabase-js
+npm install @hopper/api @hopper/types @supabase/supabase-js
 ```
 
 Or add to `package.json`:
@@ -14,8 +14,8 @@ Or add to `package.json`:
 ```json
 {
   "dependencies": {
-    "@pedro/api": "workspace:*",
-    "@pedro/types": "workspace:*",
+    "@hopper/api": "workspace:*",
+    "@hopper/types": "workspace:*",
     "@supabase/supabase-js": "^2.47.10"
   }
 }
@@ -79,7 +79,7 @@ import {
   createStoresAPI,
   createProfilesAPI,
   createRidersAPI,
-} from '@pedro/api';
+} from '@hopper/api';
 
 const APIContext = createContext<ReturnType<typeof useAPIValue> | null>(null);
 
@@ -131,7 +131,7 @@ export default function App() {
 // hooks/useProducts.ts
 import { useState, useEffect } from 'react';
 import { useAPI } from '@/contexts/APIContext';
-import type { Product } from '@pedro/types';
+import type { Product } from '@hopper/types';
 
 export function useProducts(storeId?: string) {
   const { products: api } = useAPI();
@@ -231,9 +231,9 @@ import React from 'react';
 import { View, ScrollView, Alert } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createOrderSchema, type CreateOrderInput } from '@pedro/types';
+import { createOrderSchema, type CreateOrderInput } from '@hopper/types';
 import { useAPI } from '@/contexts/APIContext';
-import { Button, Input } from '@pedro/ui-native';
+import { Button, Input } from '@hopper/ui-native';
 
 export function CreateOrderScreen({ navigation }) {
   const { orders } = useAPI();
@@ -354,7 +354,7 @@ export function useAuth() {
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAPI } from '@/contexts/APIContext';
-import type { Order } from '@pedro/types';
+import type { Order } from '@hopper/types';
 
 export function useRealtimeOrders(customerId: string) {
   const { orders: api } = useAPI();
@@ -408,8 +408,8 @@ import React from 'react';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { useRealtimeOrders } from '@/hooks/useRealtimeOrders';
 import { useAuth } from '@/hooks/useAuth';
-import { Badge } from '@pedro/ui-native';
-import { OrderStatus } from '@pedro/types';
+import { Badge } from '@hopper/ui-native';
+import { OrderStatus } from '@hopper/types';
 
 export function OrderTrackingScreen() {
   const { user } = useAuth();
@@ -525,7 +525,7 @@ const styles = StyleSheet.create({
 
 ## Troubleshooting
 
-### Issue: "Cannot find module @pedro/api"
+### Issue: "Cannot find module @hopper/api"
 
 **Solution:** Build the package first:
 ```bash

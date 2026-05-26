@@ -1,6 +1,6 @@
-# Integration Guide: @pedro/ui-web
+# Integration Guide: @hopper/ui-web
 
-Complete guide to integrating the `@pedro/ui-web` package into your Next.js application (store-pos).
+Complete guide to integrating the `@hopper/ui-web` package into your Next.js application (store-pos).
 
 ## Step 1: Install Dependencies
 
@@ -8,7 +8,7 @@ First, navigate to your Next.js app and install the package:
 
 ```bash
 cd apps/store-pos
-npm install @pedro/ui-web
+npm install @hopper/ui-web
 ```
 
 Or add it to your `package.json`:
@@ -16,7 +16,7 @@ Or add it to your `package.json`:
 ```json
 {
   "dependencies": {
-    "@pedro/ui-web": "workspace:*"
+    "@hopper/ui-web": "workspace:*"
   }
 }
 ```
@@ -61,7 +61,7 @@ You can now import components in your Next.js pages/components:
 // apps/store-pos/app/page.tsx
 'use client';
 
-import { Button, Input, Card, CardHeader, CardTitle, CardContent } from '@pedro/ui-web';
+import { Button, Input, Card, CardHeader, CardTitle, CardContent } from '@hopper/ui-web';
 
 export default function Home() {
   return (
@@ -82,11 +82,11 @@ export default function Home() {
 
 ## Step 4: Using with Forms (React Hook Form + Zod)
 
-For form validation with `@pedro/types`:
+For form validation with `@hopper/types`:
 
 ```bash
 npm install react-hook-form @hookform/resolvers zod
-npm install @pedro/types
+npm install @hopper/types
 ```
 
 Example form component:
@@ -97,8 +97,8 @@ Example form component:
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { createProductSchema, type CreateProductInput } from '@pedro/types';
-import { Button, Input, Textarea, Card, CardHeader, CardTitle, CardContent } from '@pedro/ui-web';
+import { createProductSchema, type CreateProductInput } from '@hopper/types';
+import { Button, Input, Textarea, Card, CardHeader, CardTitle, CardContent } from '@hopper/ui-web';
 
 export function ProductForm() {
   const {
@@ -181,7 +181,7 @@ export function ProductForm() {
 ### Button Variants
 
 ```tsx
-import { Button } from '@pedro/ui-web';
+import { Button } from '@hopper/ui-web';
 
 <Button variant="default">Default Button</Button>
 <Button variant="destructive">Delete</Button>
@@ -199,7 +199,7 @@ import { Button } from '@pedro/ui-web';
 ### Input with Error Handling
 
 ```tsx
-import { Input } from '@pedro/ui-web';
+import { Input } from '@hopper/ui-web';
 
 <Input
   label="Email"
@@ -212,8 +212,8 @@ import { Input } from '@pedro/ui-web';
 ### Card Layout
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@pedro/ui-web';
-import { Button } from '@pedro/ui-web';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@hopper/ui-web';
+import { Button } from '@hopper/ui-web';
 
 <Card>
   <CardHeader>
@@ -233,7 +233,7 @@ import { Button } from '@pedro/ui-web';
 ### Badge Status Indicators
 
 ```tsx
-import { Badge } from '@pedro/ui-web';
+import { Badge } from '@hopper/ui-web';
 
 <Badge>New</Badge>
 <Badge variant="success">Active</Badge>
@@ -247,7 +247,7 @@ import { Badge } from '@pedro/ui-web';
 Use the `cn()` utility for conditional classes:
 
 ```tsx
-import { Button, cn } from '@pedro/ui-web';
+import { Button, cn } from '@hopper/ui-web';
 
 <Button 
   className={cn(
@@ -265,7 +265,7 @@ import { Button, cn } from '@pedro/ui-web';
 All components are fully typed. Use TypeScript for better DX:
 
 ```tsx
-import type { ButtonProps, InputProps } from '@pedro/ui-web';
+import type { ButtonProps, InputProps } from '@hopper/ui-web';
 
 // Create wrapper components
 interface CustomButtonProps extends ButtonProps {
@@ -315,7 +315,7 @@ npm run dev
 
 ```tsx
 // components/FormField.tsx
-import { Input, type InputProps } from '@pedro/ui-web';
+import { Input, type InputProps } from '@hopper/ui-web';
 import { UseFormRegisterReturn } from 'react-hook-form';
 
 interface FormFieldProps extends Omit<InputProps, 'error'> {
@@ -338,7 +338,7 @@ export function FormField({ registration, error, ...props }: FormFieldProps) {
 ### Loading Button
 
 ```tsx
-import { Button } from '@pedro/ui-web';
+import { Button } from '@hopper/ui-web';
 
 interface LoadingButtonProps extends ButtonProps {
   loading?: boolean;
@@ -386,7 +386,7 @@ cd packages/ui-web && npm run build
 {
   "compilerOptions": {
     "paths": {
-      "@pedro/ui-web": ["../../packages/ui-web/src"]
+      "@hopper/ui-web": ["../../packages/ui-web/src"]
     }
   }
 }
@@ -395,7 +395,7 @@ cd packages/ui-web && npm run build
 ## Next Steps
 
 - ✅ Start using components in your app
-- ✅ Integrate with `@pedro/types` for forms
+- ✅ Integrate with `@hopper/types` for forms
 - ✅ Customize theme in `tailwind.config.ts`
 - ✅ Create reusable form patterns
 - ✅ Build your POS features!

@@ -48,7 +48,7 @@ SET role = 'RIDER',
 FROM auth.users u
 WHERE p.id = u.id
   AND upper(coalesce(u.raw_user_meta_data->>'role', '')) = 'RIDER'
-  AND upper(coalesce(p.role, '')) <> 'RIDER';
+  AND upper(coalesce(p.role::text, '')) <> 'RIDER';
 
 -- 3) Recreate rider insert policy with case-insensitive role check.
 DROP POLICY IF EXISTS "Riders can insert own rider profile" ON public.riders;
@@ -62,6 +62,6 @@ WITH CHECK (
     SELECT 1
     FROM public.profiles p
     WHERE p.id = auth.uid()
-      AND upper(coalesce(p.role, '')) = 'RIDER'
+      AND upper(coalesce(p.role::text, '')) = 'RIDER'
   )
 );

@@ -5,13 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "cd ../.. && npm run build --workspace=@pedro/types && npm run build --workspace=@pedro/api && cd apps/store-pos && next build",
+    "vercel-build": "pnpm --filter @hopper/types build && pnpm --filter @hopper/api build && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "@pedro/api": "*",
-    "@pedro/types": "*",
+    "@hopper/api": "*",
+    "@hopper/types": "*",
     "@supabase/ssr": "^0.8.0",
     "@supabase/supabase-js": "^2.47.10",
     "lightningcss": "^1.30.2",

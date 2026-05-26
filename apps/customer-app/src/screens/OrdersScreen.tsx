@@ -22,7 +22,7 @@ import {
 } from 'lucide-react-native';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
-import { OrderStatus } from '@pedro/types';
+import { OrderStatus } from '@hopper/types';
 import { MainStackParamList } from '@/navigation/types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

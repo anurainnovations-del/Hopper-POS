@@ -6,7 +6,7 @@ import type {
   CreatePosOrderInput,
   CreateDeliveryOrderInput,
   UpdateOrderStatusInput,
-} from "@pedro/types";
+} from "@hopper/types";
 import {
   createOrderSchema,
   createPosOrderSchema,
@@ -14,7 +14,7 @@ import {
   updateOrderStatusSchema,
   OrderStatus,
   OrderType,
-} from "@pedro/types";
+} from "@hopper/types";
 import {
   handleError,
   type ApiResult,

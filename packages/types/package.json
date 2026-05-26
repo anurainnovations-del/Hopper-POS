@@ -1,5 +1,5 @@
 {
-  "name": "@pedro/types",
+  "name": "@hopper/types",
   "version": "0.1.0",
   "description": "Shared TypeScript types and Zod validation schemas for Pedro's Roving Market",
   "main": "./dist/index.js",

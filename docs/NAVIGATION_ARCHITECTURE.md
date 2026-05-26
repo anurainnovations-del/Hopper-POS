@@ -362,7 +362,7 @@ export default async function DashboardLayout({
 ```typescript
 // apps/store-pos/app/(dashboard)/orders/page.tsx
 import Link from 'next/link';
-import { Button } from '@pedro/ui-web';
+import { Button } from '@hopper/ui-web';
 
 export default function OrdersPage() {
   return (

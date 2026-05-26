@@ -2,8 +2,8 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Session } from '@supabase/supabase-js';
-import { isAdminRole } from '@pedro/types';
-import type { Profile, Store } from '@pedro/types';
+import { isAdminRole } from '@hopper/types';
+import type { Profile, Store } from '@hopper/types';
 import { supabase } from '@/utils/supabase/client';
 import { logAudit } from '@/services/auditService';
 import { AUDIT_ACTIONS, AUDIT_TABLES } from '@/constants/audit';

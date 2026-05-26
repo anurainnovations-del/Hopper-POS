@@ -127,7 +127,7 @@ BEGIN
       p.id,
       false
     FROM public.profiles p
-    WHERE upper(coalesce(p.role, '')) = 'RIDER'
+    WHERE upper(coalesce(p.role::text, '')) = 'RIDER'
       AND NOT EXISTS (
         SELECT 1
         FROM public.staffs s

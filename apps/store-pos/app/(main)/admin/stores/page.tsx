@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/utils/supabase/client";
-import type { Store, StoreCategory } from "@pedro/types";
+import type { Store, StoreCategory } from "@hopper/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { usePermission, PagePermissions } from "@/contexts/PermissionContext";
 import {

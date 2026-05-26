@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { RawIngredient } from '@pedro/types';
+import type { RawIngredient } from '@hopper/types';
 import { Package, X, Loader2 } from 'lucide-react';
 
 interface AdminIngredientModalProps {

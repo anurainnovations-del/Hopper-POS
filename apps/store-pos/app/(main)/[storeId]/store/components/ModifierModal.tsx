@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { ModifierGroup, Modifier } from '@pedro/types';
+import type { ModifierGroup, Modifier } from '@hopper/types';
 import { fetchProductModifierGroups } from '@/services/modifierService';
 import { X, Loader2, Check, SlidersHorizontal } from 'lucide-react';
 

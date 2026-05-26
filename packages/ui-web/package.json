@@ -1,5 +1,5 @@
 {
-  "name": "@pedro/ui-web",
+  "name": "@hopper/ui-web",
   "version": "0.1.0",
   "description": "Web UI components for Pedro's Roving Market (Next.js)",
   "main": "./dist/index.js",

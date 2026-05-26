@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { Rider, CreateRiderInput } from '@pedro/types';
-import { createRiderSchema, RiderStatus } from '@pedro/types';
+import type { Rider, CreateRiderInput } from '@hopper/types';
+import { createRiderSchema, RiderStatus } from '@hopper/types';
 import { handleError, type ApiResult, requireAuth } from './utils';
 
 /**

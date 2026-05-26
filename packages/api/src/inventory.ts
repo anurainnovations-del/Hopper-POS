@@ -1,4 +1,4 @@
-import type { StoreInventory } from "@pedro/types";
+import type { StoreInventory } from "@hopper/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { handleError, type ApiResult } from "./utils";
 

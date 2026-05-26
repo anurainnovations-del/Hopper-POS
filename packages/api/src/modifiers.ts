@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { ModifierGroup, Modifier } from '@pedro/types';
+import type { ModifierGroup, Modifier } from '@hopper/types';
 import { handleError, type ApiResult } from './utils';
 
 /**

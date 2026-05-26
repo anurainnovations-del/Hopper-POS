@@ -18,8 +18,8 @@ import {
   Search,
 } from "lucide-react";
 import { usePermission, PagePermissions } from "@/contexts/PermissionContext";
-import type { Order, UpdateOrderStatusInput } from "@pedro/types";
-import { OrderStatus, OrderType } from "@pedro/types";
+import type { Order, UpdateOrderStatusInput } from "@hopper/types";
+import { OrderStatus, OrderType } from "@hopper/types";
 
 const STATUS_FILTERS = [
   { label: "All", value: "ALL" },

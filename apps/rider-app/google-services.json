@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "403387952620",
+    "project_id": "pedros-roving-market-664f2",
+    "storage_bucket": "pedros-roving-market-664f2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:403387952620:android:3afca973d0904c84e3a4c9",
+        "android_client_info": {
+          "package_name": "com.pedrosrovingmarket.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyNVUuyKh0Cb8NcYykI0DG-FLNQRBgUtY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:403387952620:android:d9d9b58facf70134e3a4c9",
+        "android_client_info": {
+          "package_name": "com.pedrosrovingmarket.rider"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyNVUuyKh0Cb8NcYykI0DG-FLNQRBgUtY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,66 @@
+name: Deploy (CD)
+
+on:
+  push:
+    branches: [ main, staging ]
+
+jobs:
+  deploy-web:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy Store POS to Vercel
+        uses: amondnet/vercel-action@v20
+        with:
+          # REQUIRED: Ensure this secret exists in GitHub Settings > Secrets > Actions
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.ORG_ID }}
+          vercel-project-id: ${{ secrets.PROJECT_ID }}
+          # Logic: If Main branch, use '--prod'. If Staging, use empty string (Preview).
+          vercel-args: ${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
+  deploy-mobile:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '24.12.0'
+
+
+      - name: Install dependencies (workspaces)
+        run: npm ci --workspaces
+        
+      - name: Build shared packages
+        run: npm run build:packages
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Publish Customer App to Expo
+        working-directory: ./apps/customer-app
+        run: |
+          if [ "${{ github.ref }}" == "refs/heads/staging" ]; then
+            eas update --branch staging --message "${{ github.event.head_commit.message }}"
+          else
+            eas update --branch production --message "${{ github.event.head_commit.message }}"
+          fi
+
+      - name: Publish Rider App to Expo
+        working-directory: ./apps/rider-app
+        run: |
+          if [ "${{ github.ref }}" == "refs/heads/staging" ]; then
+            eas update --branch staging --message "${{ github.event.head_commit.message }}"
+          else
+            eas update --branch production --message "${{ github.event.head_commit.message }}"
+          fi

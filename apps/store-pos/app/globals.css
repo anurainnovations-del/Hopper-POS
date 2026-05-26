@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  /* Hopper POS - Brand Colors */
+  --primary: #ffffff;
+  --secondary: #1E1E24;
+  --background: #f8f9fa;
+  --accent: #2F5A44;
+  --accent-dark: #1D392B;
+  --light-accent: #E9F0EC;
+  --foreground: #1E1E24;
+  --error: #EF5350;
+  --success: #43A047;
+  --warning: #FFB300;
+  
+  /* Additional UI variables */
+  --border-color: #E0E0E0;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-background: var(--background);
+  --color-accent: var(--accent);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(47, 90, 68, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(30, 30, 36, 0.02) 0px, transparent 50%);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base touch target sizes to prevent iOS zoom and improve UX */
+@layer base {
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  select,
+  textarea {
+    @apply text-base min-h-[48px] rounded-xl border border-gray-200 bg-white transition-all duration-200 outline-none;
+    font-size: 16px !important; /* Forces 16px to stop iOS auto-zoom */
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-[var(--accent)] ring-4 ring-[var(--accent)]/10;
+  }
+  
+  button {
+    @apply min-h-[44px]; /* Minimum touch target for buttons */
+  }
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.3);
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.5);
+}
+
+/* Hide scrollbars but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* ─── POS Animations ─────────────────────────────────────────────── */
+
+/* Item pop when added/updated in cart */
+@keyframes pos-pop {
+  0% {
+    transform: scale(1);
+    background-color: white;
+  }
+  30% {
+    transform: scale(1.03);
+    background-color: #FFF8E1;
+  }
+  100% {
+    transform: scale(1);
+    background-color: white;
+  }
+}
+
+.pos-item-pop {
+  animation: pos-pop 0.35s ease-out;
+}
+
+/* Quantity badge pulse */
+@keyframes pos-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.pos-qty-pulse {
+  animation: pos-pulse 0.3s ease-out;
+}
+
+/* Modal entrance */
+@keyframes pos-modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pos-modal-in {
+  animation: pos-modal-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Overlay backdrop fade */
+@keyframes pos-overlay-fade {
+  0% { opacity: 0; backdrop-filter: blur(0px); }
+  100% { opacity: 1; backdrop-filter: blur(4px); }
+}
+
+.pos-overlay-in {
+  animation: pos-overlay-fade 0.25s ease-out forwards;
+}
+
+/* Slide in from right (mobile order sheet) */
+@keyframes pos-slide-right {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(0); }
+}
+
+.pos-slide-in-right {
+  animation: pos-slide-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Toast slide down */
+@keyframes pos-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pos-toast-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+.pos-toast-in {
+  animation: pos-toast-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.pos-toast-out {
+  animation: pos-toast-out 0.25s ease-in forwards;
+}
+
+/* Cart count badge bounce */
+@keyframes pos-badge-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.pos-bounce {
+  animation: pos-badge-bounce 0.3s ease-out;
+}
+
+/* Page entrance: fade + slide up */
+@keyframes pos-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pos-fade-in-up {
+  animation: pos-fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Stagger delays for children */
+.pos-stagger-1 { animation-delay: 0.05s; }
+.pos-stagger-2 { animation-delay: 0.1s; }
+.pos-stagger-3 { animation-delay: 0.15s; }
+.pos-stagger-4 { animation-delay: 0.2s; }
+.pos-stagger-5 { animation-delay: 0.25s; }
+.pos-stagger-6 { animation-delay: 0.3s; }
+
+/* Scale in (pills, active items) */
+@keyframes pos-scale-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pos-scale-in {
+  animation: pos-scale-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle floating (login logo) */
+@keyframes pos-float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.pos-float {
+  animation: pos-float-bob 4s ease-in-out infinite;
+}
+
+/* ─── Print Styles ──────────────────────────────────────────────── */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receipt-content,
+  #receipt-content * {
+    visibility: visible !important;
+  }
+
+  #receipt-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 4mm;
+    font-size: 11px;
+  }
+}

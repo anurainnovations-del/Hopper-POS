@@ -1,0 +1,21 @@
+{
+  "name": "hopper-pos",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=packages/types && npm run build --workspace=packages/ui-web && npm run build --workspace=packages/api",
+    "dev:packages": "npm run dev --workspace=packages/types & npm run dev --workspace=packages/ui-web & npm run dev --workspace=packages/api"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^7.0.11"
+  }
+}

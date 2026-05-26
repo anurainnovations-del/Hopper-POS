@@ -1,0 +1,10 @@
+{
+  "android": {
+    "package": "com.jinjinsbakeshop.pedrosrovingmarket"
+  },
+  "extra": {
+    "eas": {
+      "projectId": "658e641f-4ab5-47dc-b7c0-188bc9e57766"
+    }
+  }
+}

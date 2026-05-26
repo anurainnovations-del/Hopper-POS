@@ -1,0 +1,46 @@
+{
+  "name": "rider-app",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "type-check": "tsc --noEmit",
+    "test": "echo \"No tests configured yet\" && exit 0"
+  },
+  "dependencies": {
+    "@pedro/types": "*",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-native-community/geolocation": "^3.4.0",
+    "@react-navigation/bottom-tabs": "^7.15.5",
+    "@react-navigation/native": "^7.1.33",
+    "@react-navigation/native-stack": "^7.14.4",
+    "@supabase/supabase-js": "^2.91.0",
+    "babel-plugin-module-resolver": "^5.0.2",
+    "expo": "~54.0.31",
+    "expo-dev-client": "^6.0.20",
+    "expo-image-picker": "~17.0.8",
+    "expo-maps": "^55.0.11",
+    "expo-modules-core": "~3.0.29",
+    "expo-status-bar": "~3.0.9",
+    "expo-updates": "~29.0.16",
+    "lucide-react-native": "^0.562.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-bouncy-checkbox": "^4.1.4",
+    "react-native-keyboard-aware-scroll-view": "^0.9.5",
+    "react-native-maps": "^1.27.2",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-screens": "^4.24.0",
+    "react-native-svg": "^15.15.1",
+    "react-native-url-polyfill": "^3.0.0",
+    "react-native-web": "^0.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

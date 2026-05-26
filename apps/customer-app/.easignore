@@ -1,0 +1,44 @@
+# Dependency directories
+node_modules/
+
+# Build directories
+dist/
+web-build/
+build/
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Local env files
+.env*.local
+.env
+
+# Expo directories
+.expo/
+expo-env.d.ts
+
+# Native directories
+/ios
+/android
+
+# Native build artifacts
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+.kotlin/
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# typescript
+*.tsbuildinfo

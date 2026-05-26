@@ -1,0 +1,40 @@
+{
+  "name": "@pedro/api",
+  "version": "0.1.0",
+  "description": "Type-safe Supabase API wrapper for Hopper POS",
+  "main": "./dist/index.js",
+  "react-native": "src/index.ts",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pedro/types": "file:../types",
+    "@supabase/supabase-js": "^2.47.10"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  },
+  "keywords": [
+    "api",
+    "supabase",
+    "typescript",
+    "type-safe",
+    "hopper-pos"
+  ],
+  "author": "Hopper POS",
+  "license": "MIT"
+}

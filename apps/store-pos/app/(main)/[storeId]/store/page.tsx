@@ -385,7 +385,7 @@ export default function StorePage() {
                     }`}
                 >
                   {/* Product image */}
-                  <div className="w-full h-32 sm:h-40 md:h-44 lg:h-48 bg-[#F7F7F7] rounded-lg mb-2 relative overflow-hidden">
+                  <div className="w-full aspect-[4/3] bg-[#F7F7F7] rounded-lg mb-2 relative overflow-hidden">
                     {item.image_url ? (
                       <Image
                         src={item.image_url}

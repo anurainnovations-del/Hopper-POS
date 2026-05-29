@@ -365,7 +365,7 @@ export default function StorePage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 justify-center gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-5 justify-center gap-6">
             {filteredItems.map((item) => {
               const stock = item.inventory?.current_stock ?? 0;
               const price = item.inventory?.price ?? 0;
@@ -385,7 +385,7 @@ export default function StorePage() {
                     }`}
                 >
                   {/* Product image */}
-                  <div className="w-full aspect-[4/3] bg-[#F7F7F7] rounded-lg mb-2 relative overflow-hidden">
+                  <div className="w-full aspect-square bg-[#F7F7F7] rounded-lg mb-2 relative overflow-hidden">
                     {item.image_url ? (
                       <Image
                         src={item.image_url}

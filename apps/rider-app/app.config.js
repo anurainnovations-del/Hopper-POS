@@ -5,6 +5,9 @@ module.exports = {
   expo: {
     name: "Hopper Rider",
     slug: "hopper-rider",
+    autolinking: {
+      searchPaths: ["../../node_modules"]
+    },
     experiments: {
       autolinkingModuleResolution: true,
     },

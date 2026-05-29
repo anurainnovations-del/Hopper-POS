@@ -5,6 +5,9 @@
 const config = {
   name: "Hopper",
   slug: "hopper-delivery",
+  autolinking: {
+    searchPaths: ["../../node_modules"]
+  },
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/icon.png",

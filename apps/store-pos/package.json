@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "pnpm --filter @hopper/types build && pnpm --filter @hopper/api build && next build",
+    "vercel-build": "npm run build -w @hopper/types && npm run build -w @hopper/api && next build",
     "start": "next start",
     "lint": "eslint"
   },

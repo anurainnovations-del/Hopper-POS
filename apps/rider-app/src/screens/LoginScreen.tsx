@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Image,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
@@ -13,7 +12,7 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Input, Button, CheckBox } from "../components";
+import { Input, Button, CheckBox, BrandBanner } from "../components";
 import type { AuthStackParamList } from "@/navigation/types";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -81,14 +80,9 @@ export const LoginScreen: React.FC = () => {
         <View style={styles.content}>
           {/* Logo */}
           <View style={styles.logoContainer}>
-            <Image
-              source={require("../../assets/icon.png")}
-              style={styles.logo}
-              resizeMode="contain"
-            />
-            <Text style={styles.title}>HOPPER</Text>
-            <Text style={styles.title}>POS</Text>
+            <BrandBanner width={200} height={56} color="#FFFFFF" />
           </View>
+
 
           {/* Form */}
           <View style={styles.formContainer}>
@@ -177,12 +171,10 @@ const styles = StyleSheet.create({
   logoContainer: {
     alignItems: "center",
     marginBottom: 40,
-    gap: 0,
   },
   logo: {
-    width: 80,
-    height: 80,
-    marginBottom: 20,
+    width: 140,
+    height: 140,
   },
   titleTop: {
     fontSize: 14,
@@ -253,7 +245,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   loginButton: {
-    backgroundColor: "#2C2C2C", // Dark button background
+    backgroundColor: "#FFFFFF", // Premium white button
     borderRadius: 25,
     paddingVertical: 16,
     marginBottom: 30,
@@ -266,7 +258,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   loginButtonText: {
-    color: "#FFFFFF",
+    color: "#2F5A44", // Brand green text
     fontSize: 18,
     fontWeight: "700",
   },

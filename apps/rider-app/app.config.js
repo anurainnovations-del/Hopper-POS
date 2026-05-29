@@ -3,14 +3,17 @@ const mapsApiKey =
 
 module.exports = {
   expo: {
-    name: "rider-app",
-    slug: "rider-app",
+    name: "Hopper Rider",
+    slug: "hopper-rider",
+    experiments: {
+      autolinkingModuleResolution: true,
+    },
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
-    scheme: "riderapp",
-    newArchEnabled: true,
+    scheme: "hopper-rider",
+    owner: "hopper-foodcommerce",
     platforms: ["ios", "android", "web"],
     splash: {
       image: "./assets/splash-icon.png",
@@ -50,8 +53,11 @@ module.exports = {
     },
     extra: {
       eas: {
-        projectId: "e3c0a571-defb-4516-bdb4-929806288928",
+        projectId: "ba2c9652-b956-4e9f-81fb-17efbdb8d7ba",
       },
+      supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
+      supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+      mapsApiKey: process.env.EXPO_PUBLIC_MAPS_API_KEY,
     },
     runtimeVersion: {
       policy: "appVersion",
@@ -63,9 +69,9 @@ module.exports = {
       [
         "react-native-maps",
         {
-          androidGoogleMapsApiKey: mapsApiKey,
-        },
-      ],
+          "androidGoogleMapsApiKey": mapsApiKey
+        }
+      ]
     ],
   },
 };

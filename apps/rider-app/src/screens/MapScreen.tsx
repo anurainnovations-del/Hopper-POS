@@ -10,7 +10,22 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from "react-native-maps";
+import Constants from "expo-constants";
+
+// react-native-maps requires native code — not available in Expo Go.
+const isExpoGo = Constants.appOwnership === "expo";
+let MapView: any = null;
+let Marker: any = null;
+let Polyline: any = null;
+let PROVIDER_GOOGLE: any = undefined;
+if (!isExpoGo) {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const maps = require("react-native-maps");
+  MapView = maps.default;
+  Marker = maps.Marker;
+  Polyline = maps.Polyline;
+  PROVIDER_GOOGLE = maps.PROVIDER_GOOGLE;
+}
 import Geolocation from "@react-native-community/geolocation";
 import { OrderCard } from "@/components/OrderCard";
 import { useRiderAvailability } from "@/contexts/RiderAvailabilityContext";
@@ -285,6 +300,13 @@ export function MapScreen({ navigation }: any) {
               <Text style={styles.mapText}>No active route</Text>
               <Text style={styles.mapSubtext}>
                 Accept a delivery to view rider-to-store-to-customer navigation.
+              </Text>
+            </View>
+          ) : isExpoGo ? (
+            <View style={styles.mapEmptyState}>
+              <Text style={styles.mapText}>Map unavailable</Text>
+              <Text style={styles.mapSubtext}>
+                Maps require a development build.{"\n"}Run with Expo Dev Client to enable.
               </Text>
             </View>
           ) : (

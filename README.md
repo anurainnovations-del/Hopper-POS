@@ -1,5 +1,5 @@
-# Pedro's Roving Market
-Pedro's Roving Market - Multi-platform Delivery Application.
+# Hopper POS
+Hopper - Multi-platform Delivery Application.
 
 ## Overview
 A comprehensive delivery platform consisting of three applications:

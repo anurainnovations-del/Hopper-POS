@@ -33,8 +33,7 @@ type ActionLoading = Record<string, 'approve' | 'reject'>;
 const ROLE_ORDER: UserRole[] = [
   UserRole.SUPER_ADMIN,
   UserRole.ADMIN,
-  UserRole.STORE_OWNER,
-  UserRole.MANAGER,
+  UserRole.OWNER,
   UserRole.STAFF,
 ];
 

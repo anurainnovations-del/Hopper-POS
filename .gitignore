@@ -4,3 +4,5 @@ dist/
 .env
 .DS_Store
 supabase/.temp
+# pnpm artifacts (no longer used)
+pnpm-lock.yaml

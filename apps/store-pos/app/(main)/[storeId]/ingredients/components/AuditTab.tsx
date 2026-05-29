@@ -23,7 +23,7 @@ export default function AuditTab({ storeId }: { storeId: string }) {
         ]);
         if (invRes.success) {
             setIngredients(invRes.data);
-            setAuditItems(invRes.data.map(i => ({
+            setAuditItems(invRes.data.map((i: any) => ({
                 ingredientId: i.ingredient_id,
                 actualCount: i.current_stock.toString(), // Default pre-fill with current stock
                 previousCount: i.current_stock,

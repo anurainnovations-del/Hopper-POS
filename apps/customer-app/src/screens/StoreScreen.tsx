@@ -12,6 +12,7 @@ import {
   Dimensions,
   Animated,
   ScrollView,
+  RefreshControl,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useRoute, useNavigation, RouteProp } from "@react-navigation/native";
@@ -59,50 +60,61 @@ export const StoreScreen = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   const sectionOffsets = useRef<{ [key: number]: number }>({});
   const insets = useSafeAreaInsets();
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchData = async (showFullScreenLoading = true) => {
+    try {
+      if (showFullScreenLoading) {
+        setLoading(true);
+      }
+      const [{ data: storeData }, { data: catData }, { data: prodData }] = await Promise.all([
+        supabase.from("stores").select("*").eq("id", storeId).single(),
+        supabase.from("product_categories").select("*"),
+        supabase
+          .from("inventory_items")
+          .select(`id, current_stock, price, updated_at, products (id, name, description, image_url, category_id, created_at)`)
+          .eq("store_id", storeId)
+          .gt("current_stock", 0),
+      ]);
+
+      if (storeData) setStoreDetails(storeData as Store);
+      if (catData) setCategories(catData as ProductCategory[]);
+      if (prodData) {
+        const mapped = prodData.map((item: any) => ({
+          id: item.products?.id ?? item.id,
+          name: item.products?.name || "",
+          description: item.products?.description || "",
+          image_url: item.products?.image_url || "",
+          category_id: item.products?.category_id ?? null,
+          created_at: item.products?.created_at || "",
+          updated_at: item.updated_at,
+          inventory: {
+            id: item.id,
+            store_id: storeId,
+            product_id: item.products?.id ?? item.id,
+            price: item.price,
+            current_stock: item.current_stock,
+            updated_at: item.updated_at,
+          },
+        }));
+        setProducts(mapped);
+      }
+    } catch (e) {
+      console.error("Exception loading data:", e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [{ data: storeData }, { data: catData }, { data: prodData }] = await Promise.all([
-          supabase.from("stores").select("*").eq("id", storeId).single(),
-          supabase.from("product_categories").select("*"),
-          supabase
-            .from("inventory_items")
-            .select(`id, current_stock, price, updated_at, products (id, name, description, image_url, category_id, created_at)`)
-            .eq("store_id", storeId)
-            .gt("current_stock", 0),
-        ]);
-
-        if (storeData) setStoreDetails(storeData as Store);
-        if (catData) setCategories(catData as ProductCategory[]);
-        if (prodData) {
-          const mapped = prodData.map((item: any) => ({
-            id: item.products?.id ?? item.id,
-            name: item.products?.name || "",
-            description: item.products?.description || "",
-            image_url: item.products?.image_url || "",
-            category_id: item.products?.category_id ?? null,
-            created_at: item.products?.created_at || "",
-            updated_at: item.updated_at,
-            inventory: {
-              id: item.id,
-              store_id: storeId,
-              product_id: item.products?.id ?? item.id,
-              price: item.price,
-              current_stock: item.current_stock,
-              updated_at: item.updated_at,
-            },
-          }));
-          setProducts(mapped);
-        }
-      } catch (e) {
-        console.error("Exception loading data:", e);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
+    fetchData(true);
   }, [storeId]);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchData(false);
+    setRefreshing(false);
+  };
 
   const handleAddToCart = async (product: ProductWithInventory) => {
     if (processingProductIds.has(product.id)) return;
@@ -335,6 +347,14 @@ export const StoreScreen = () => {
           )}
           scrollEventThrottle={16}
           contentContainerStyle={{ paddingBottom: 100 }}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              colors={["#2F5A44"]}
+              tintColor="#2F5A44"
+            />
+          }
         >
           {renderHeader()}
 

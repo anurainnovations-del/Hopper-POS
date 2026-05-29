@@ -1,10 +1,10 @@
 -- Migration: Add category_id to stores with FK to store_categories
 
--- Create store_categories table if not exists
 CREATE TABLE IF NOT EXISTS public.store_categories (
     id BIGSERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
 -- Enable RLS

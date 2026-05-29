@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  Image,
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
@@ -13,6 +12,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ShoppingCart, Bike, ChevronRight } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AuthStackParamList } from '@/navigation/types';
+import { BrandBanner } from '../components';
 
 type OnboardingScreenNavigationProp = NativeStackNavigationProp<
   AuthStackParamList,
@@ -55,14 +55,10 @@ export const OnboardingScreen: React.FC = () => {
 
           {/* Logo */}
           <View style={styles.logoContainer}>
-            <Image
-              source={require('../../assets/icon.png')}
-              style={styles.logo}
-              resizeMode="contain"
-            />
-            <Text style={styles.brandText}>HOPPER</Text>
-            <Text style={styles.brandText}>POS</Text>
+            <BrandBanner width={220} height={60} color="#FFFFFF" />
+            <Text style={styles.appTitle}>Customer App</Text>
           </View>
+
 
           {/* Action Icons */}
           <View style={styles.iconsContainer}>
@@ -140,19 +136,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 8,
   },
-  logo: {
-    width: 100,
-    height: 100,
-    marginBottom: 20,
-  },
-  brandText: {
-    fontSize: 40,
-    fontWeight: '900',
-    fontStyle: 'italic',
+  appTitle: {
+    fontSize: 12,
+    fontWeight: '700',
     color: '#FFFFFF',
-    letterSpacing: 1,
-    lineHeight: 44,
+    opacity: 0.8,
+    letterSpacing: 3,
+    marginTop: 8,
+    textTransform: 'uppercase',
   },
+
   iconsContainer: {
     flexDirection: 'row',
     justifyContent: 'center',

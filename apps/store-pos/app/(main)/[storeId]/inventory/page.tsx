@@ -56,11 +56,11 @@ export default function ProductsPage() {
                 const recipeIds = new Set<number>();
                 const recipeDataMap = new Map<number, { ingredient_id: string; quantity_required: number }[]>();
                 await Promise.all(
-                    loadedProducts.map(async (p) => {
+                    loadedProducts.map(async (p: ProductWithInventory) => {
                         const recipeResult = await getProductRecipe(p.id);
                         if (recipeResult.success && recipeResult.data && recipeResult.data.length > 0) {
                             recipeIds.add(p.id);
-                            recipeDataMap.set(p.id, recipeResult.data.map(r => ({
+                            recipeDataMap.set(p.id, recipeResult.data.map((r: any) => ({
                                 ingredient_id: r.ingredient_id,
                                 quantity_required: r.quantity_required,
                             })));

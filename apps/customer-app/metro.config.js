@@ -6,12 +6,12 @@ const workspaceRoot = path.resolve(projectRoot, '../..');
 
 const config = getDefaultConfig(projectRoot);
 
-// Watch all files in the monorepo
+// Watch monorepo root so Metro sees workspace packages
 config.watchFolders = [workspaceRoot];
 
-// Let Metro know where to resolve packages from
+// npm workspaces hoists everything to the root node_modules —
+// one copy of every package, no duplicate native-view registrations.
 config.resolver.nodeModulesPaths = [
-  path.resolve(projectRoot, 'node_modules'),
   path.resolve(workspaceRoot, 'node_modules'),
 ];
 

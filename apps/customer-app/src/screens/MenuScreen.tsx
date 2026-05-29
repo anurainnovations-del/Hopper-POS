@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
   Image,
+  RefreshControl,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import {
@@ -45,48 +46,58 @@ export const MenuScreen: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [stores, setStores] = useState<StoreCard[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
 
   const categories = ['All', 'Food', 'Grocery', 'Bakery', 'Drinks', 'Frozen'];
 
-  useEffect(() => {
-    const fetchStores = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('stores')
-          .select('*')
-          .eq('is_active', true)
-          .order('name');
-
-        if (error) {
-          console.error('Error fetching stores:', error);
-        } else {
-          // Map DB stores to StoreCard UI model
-          // Note: Mocking rating/reviews/deliveryTime for now as they don't exist in DB
-          const mappedStores: StoreCard[] = (data || []).map((s: any) => ({
-            id: s.id,
-            name: s.name,
-            description: s.address, // Use address as description for now
-            image: s.image_url || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600',
-            rating: 4.8, // Mock
-            reviews: 120, // Mock
-            category: 'Food', // Mock - derived from tags later?
-            distance: '1.2 km', // Mock - requires geolocation
-            deliveryTime: '20-30 min', // Mock
-            isOpen: s.is_open,
-            tags: ['Local', 'Fresh'], // Mock
-          }));
-          setStores(mappedStores);
-        }
-      } catch (e) {
-        console.error('Exception fetching stores:', e);
-      } finally {
-        setLoading(false);
+  const fetchStores = async (showFullScreenLoading = true) => {
+    try {
+      if (showFullScreenLoading) {
+        setLoading(true);
       }
-    };
+      const { data, error } = await supabase
+        .from('stores')
+        .select('*')
+        .eq('is_active', true)
+        .order('name');
 
-    fetchStores();
+      if (error) {
+        console.error('Error fetching stores:', error);
+      } else {
+        // Map DB stores to StoreCard UI model
+        // Note: Mocking rating/reviews/deliveryTime for now as they don't exist in DB
+        const mappedStores: StoreCard[] = (data || []).map((s: any) => ({
+          id: s.id,
+          name: s.name,
+          description: s.address, // Use address as description for now
+          image: s.image_url || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600',
+          rating: 4.8, // Mock
+          reviews: 120, // Mock
+          category: 'Food', // Mock - derived from tags later?
+          distance: '1.2 km', // Mock - requires geolocation
+          deliveryTime: '20-30 min', // Mock
+          isOpen: s.is_open,
+          tags: ['Local', 'Fresh'], // Mock
+        }));
+        setStores(mappedStores);
+      }
+    } catch (e) {
+      console.error('Exception fetching stores:', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchStores(true);
   }, []);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchStores(false);
+    setRefreshing(false);
+  };
 
   const filteredStores = stores.filter(
     (store) =>
@@ -163,6 +174,14 @@ export const MenuScreen: React.FC = () => {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={["#2F5A44"]}
+            tintColor="#2F5A44"
+          />
+        }
       >
         <View style={styles.storesGrid}>
           {loading && (

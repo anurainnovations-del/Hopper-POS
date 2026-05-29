@@ -7,8 +7,8 @@
     "apps/*"
   ],
   "scripts": {
-    "build:packages": "pnpm --filter @hopper/types run build && pnpm --filter @hopper/ui-web run build && pnpm --filter @hopper/api run build",
-    "dev:packages": "pnpm --filter @hopper/types run dev & pnpm --filter @hopper/ui-web run dev & pnpm --filter @hopper/api run dev"
+    "build:packages": "npm run build -w @hopper/types && npm run build -w @hopper/ui-web && npm run build -w @hopper/api",
+    "dev:packages": "npm run dev -w @hopper/types & npm run dev -w @hopper/ui-web & npm run dev -w @hopper/api"
   },
   "dependencies": {
     "react": "19.1.0",
@@ -16,6 +16,7 @@
     "react-native": "0.81.5"
   },
   "devDependencies": {
+    "@types/minimatch": "^6.0.0",
     "@types/nodemailer": "^7.0.11"
   }
 }

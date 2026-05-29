@@ -231,7 +231,7 @@ export const OrdersScreen: React.FC = () => {
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={["#2F5A44"]} tintColor="#2F5A44" />}
         >
           {displayOrders.length === 0 ? (
             <View style={styles.emptyState}>

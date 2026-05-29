@@ -102,6 +102,13 @@ export function PermissionProvider({ children }: { children: React.ReactNode }) 
 
     const fetchPermissions = async () => {
       setLoading(true);
+
+      if (profile.role === 'SUPER_ADMIN' || profile.role === 'ADMIN') {
+        setPermissions({ view: ["ALL"], edit: ["ALL"] });
+        setLoading(false);
+        return;
+      }
+
       const result = await permissionAPI.getPermissionsForRole(profile.role);
 
       if (result.success) {
@@ -118,6 +125,10 @@ export function PermissionProvider({ children }: { children: React.ReactNode }) 
   }, [profile?.role, authLoading]);
 
   const hasPermission = (action: string, feature: string): boolean => {
+    if (profile?.role === 'SUPER_ADMIN' || profile?.role === 'ADMIN') {
+      return true;
+    }
+
     const isAllowed = (action === 'view')
       ? permissions.view.includes("ALL") || permissions.view.includes(feature)
       : permissions.edit.includes("ALL") || permissions.edit.includes(feature);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
   Image,
   ActivityIndicator,
   Dimensions,
+  RefreshControl,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import {
@@ -93,480 +94,490 @@ export default function HomeScreen() {
   );
   const insets = useSafeAreaInsets();
 
-  useEffect(() => {
-    let isMounted = true;
+  const [refreshing, setRefreshing] = useState(false);
+  const isMountedRef = useRef(true);
 
-    const fetchHomeData = async () => {
-      try {
+  const fetchHomeData = async (showFullScreenLoading = true) => {
+    try {
+      if (showFullScreenLoading) {
         setLoading(true);
-        const homeApi = createHomeAPI(supabase);
-        const homeResult = await homeApi.getHomeData({
-          customerId: profile?.id,
-        });
+      }
+      const homeApi = createHomeAPI(supabase);
+      const homeResult = await homeApi.getHomeData({
+        customerId: profile?.id,
+      });
 
-        if (!homeResult.success) {
-          throw new Error(homeResult.error || "Failed to fetch home data.");
-        }
+      if (!homeResult.success) {
+        throw new Error(homeResult.error || "Failed to fetch home data.");
+      }
 
-        const {
-          stores: activeStores,
-          storeCategories: catData,
-          lastOrders: ordersData,
-          userOrderProductCounts: userOrderRows,
-          allInventoryRows,
-          storeCategoryRelations,
-          productCategories: productCategoryRows,
-          topSectionOrderRows,
-          storeOrderRows,
-        } = homeResult.data;
+      const {
+        stores: activeStores,
+        storeCategories: catData,
+        lastOrders: ordersData,
+        userOrderProductCounts: userOrderRows,
+        allInventoryRows,
+        storeCategoryRelations,
+        productCategories: productCategoryRows,
+        topSectionOrderRows,
+        storeOrderRows,
+      } = homeResult.data;
 
-        if (isMounted) {
-          setStores((activeStores || []) as Store[]);
-          setStoreCategories(catData || []);
-          setLastOrders(ordersData || []);
-        }
+      if (isMountedRef.current) {
+        setStores((activeStores || []) as Store[]);
+        setStoreCategories(catData || []);
+        setLastOrders(ordersData || []);
+      }
 
-        const safeInventoryRows = (allInventoryRows || []) as any[];
-        const userOrderProductCounts = buildProductOrderCountMap(
-          (userOrderRows || []) as HomeOrderCountRow[],
-        );
-        const topSectionOrderCounts = buildProductOrderCountMap(
-          (topSectionOrderRows || []) as HomeOrderCountRow[],
-        );
+      const safeInventoryRows = (allInventoryRows || []) as any[];
+      const userOrderProductCounts = buildProductOrderCountMap(
+        (userOrderRows || []) as HomeOrderCountRow[],
+      );
+      const topSectionOrderCounts = buildProductOrderCountMap(
+        (topSectionOrderRows || []) as HomeOrderCountRow[],
+      );
 
-        const distanceByStoreId = new Map<string, number>();
-        const locationResult = await locationService.getBestEffortLocation();
+      const distanceByStoreId = new Map<string, number>();
+      const locationResult = await locationService.getBestEffortLocation();
 
-        if (locationResult.success) {
-          const userCoordinates = {
-            lat: locationResult.data.lat,
-            lng: locationResult.data.lng,
-          };
-
-          for (const store of activeStores) {
-            const storeCoordinates = getStoreCoordinates(store);
-            if (!storeCoordinates) {
-              continue;
-            }
-
-            distanceByStoreId.set(
-              store.id,
-              haversineDistanceKm(userCoordinates, storeCoordinates),
-            );
-          }
-        }
-
-        if (isMounted) {
-          const distanceSnapshot: Record<string, number | null> = {};
-          for (const store of activeStores) {
-            const computedDistance = distanceByStoreId.get(store.id);
-            distanceSnapshot[store.id] =
-              typeof computedDistance === "number" &&
-              Number.isFinite(computedDistance)
-                ? computedDistance
-                : null;
-          }
-          setNearbyStoreDistanceKmById(distanceSnapshot);
-        }
-
-        const distanceSortedStores = [...activeStores].sort((left, right) => {
-          const leftDistance = distanceByStoreId.get(left.id);
-          const rightDistance = distanceByStoreId.get(right.id);
-
-          const leftHasDistance =
-            typeof leftDistance === "number" && Number.isFinite(leftDistance);
-          const rightHasDistance =
-            typeof rightDistance === "number" && Number.isFinite(rightDistance);
-
-          if (leftHasDistance && rightHasDistance) {
-            return (leftDistance as number) - (rightDistance as number);
-          }
-
-          if (leftHasDistance) return -1;
-          if (rightHasDistance) return 1;
-
-          return left.name.localeCompare(right.name);
-        });
-
-        const nearbyStoreScope = distanceSortedStores.slice(
-          0,
-          NEARBY_STORE_LIMIT,
-        );
-
-        if (isMounted) {
-          setNearbyStores(nearbyStoreScope.slice(0, 5));
-        }
-
-        const nearbyStoreIds = nearbyStoreScope.map((store) => store.id);
-        const nearbyInventoryRows =
-          nearbyStoreIds.length > 0
-            ? safeInventoryRows.filter((row) =>
-                nearbyStoreIds.includes(String(row.store_id)),
-              )
-            : [];
-
-        if (nearbyInventoryRows.length > 0 && isMounted) {
-          const inStockByNearestStore = new Map<number, any>();
-
-          const getStoreDistance = (storeId: string) => {
-            const distance = distanceByStoreId.get(storeId);
-            if (typeof distance === "number" && Number.isFinite(distance)) {
-              return distance;
-            }
-            return Number.POSITIVE_INFINITY;
-          };
-
-          for (const item of nearbyInventoryRows) {
-            const productId = Number(item.product_id);
-            if (!Number.isFinite(productId)) {
-              continue;
-            }
-
-            const existingItem = inStockByNearestStore.get(productId);
-            if (!existingItem) {
-              inStockByNearestStore.set(productId, item);
-              continue;
-            }
-
-            const existingDistance = getStoreDistance(
-              String(existingItem.store_id),
-            );
-            const currentDistance = getStoreDistance(String(item.store_id));
-
-            if (
-              currentDistance < existingDistance ||
-              (currentDistance === existingDistance &&
-                Number(item.current_stock || 0) >
-                  Number(existingItem.current_stock || 0))
-            ) {
-              inStockByNearestStore.set(productId, item);
-            }
-          }
-
-          const candidateItems = Array.from(inStockByNearestStore.values());
-          const hasUserHistory = userOrderProductCounts.size > 0;
-          const globalOrderProductCounts = topSectionOrderCounts;
-
-          const rankedItems = candidateItems.sort((left, right) => {
-            const leftProductId = Number(left.product_id);
-            const rightProductId = Number(right.product_id);
-
-            const leftUserCount =
-              userOrderProductCounts.get(leftProductId) || 0;
-            const rightUserCount =
-              userOrderProductCounts.get(rightProductId) || 0;
-
-            if (hasUserHistory && rightUserCount !== leftUserCount) {
-              return rightUserCount - leftUserCount;
-            }
-
-            const leftGlobalCount =
-              globalOrderProductCounts.get(leftProductId) || 0;
-            const rightGlobalCount =
-              globalOrderProductCounts.get(rightProductId) || 0;
-
-            if (rightGlobalCount !== leftGlobalCount) {
-              return rightGlobalCount - leftGlobalCount;
-            }
-
-            const leftDistance = getStoreDistance(String(left.store_id));
-            const rightDistance = getStoreDistance(String(right.store_id));
-
-            if (leftDistance !== rightDistance) {
-              return leftDistance - rightDistance;
-            }
-
-            return (
-              Number(right.current_stock || 0) - Number(left.current_stock || 0)
-            );
-          });
-
-          setForYouItems(
-            rankedItems.slice(0, FOR_YOU_LIMIT).map((item) => ({
-              id: item.id,
-              price: item.price,
-              store_id: item.store_id,
-              product_id: item.product_id,
-              name:
-                (Array.isArray(item.products)
-                  ? item.products[0]?.name
-                  : item.products?.name) || "Unknown",
-              image_url:
-                (Array.isArray(item.products)
-                  ? item.products[0]?.image_url
-                  : item.products?.image_url) || null,
-            })),
-          );
-        } else if (isMounted) {
-          setForYouItems([]);
-        }
-
-        const categoryIdsByStoreId = new Map<string, number[]>();
-        for (const relation of storeCategoryRelations || []) {
-          const storeId = String((relation as any).store_id);
-          const categoryId = Number((relation as any).category_id);
-
-          if (!categoryIdsByStoreId.has(storeId)) {
-            categoryIdsByStoreId.set(storeId, []);
-          }
-
-          const categoryIds = categoryIdsByStoreId.get(storeId);
-          if (categoryIds && Number.isFinite(categoryId)) {
-            categoryIds.push(categoryId);
-          }
-        }
-
-        const storeNameById = new Map<string, string>();
-        for (const store of activeStores) {
-          storeNameById.set(store.id, store.name);
-        }
-
-        const buildTopProductsFromRows = (
-          rows: any[],
-          orderCounts: Map<number, number>,
-        ) => {
-          const productById = new Map<number, any>();
-
-          for (const row of rows) {
-            const productId = Number(row.product_id);
-            if (!Number.isFinite(productId)) {
-              continue;
-            }
-
-            const existing = productById.get(productId);
-            if (
-              !existing ||
-              Number(row.current_stock || 0) >
-                Number(existing.current_stock || 0)
-            ) {
-              productById.set(productId, row);
-            }
-          }
-
-          return Array.from(productById.values())
-            .sort((left, right) => {
-              const leftCount = orderCounts.get(Number(left.product_id)) || 0;
-              const rightCount = orderCounts.get(Number(right.product_id)) || 0;
-
-              if (rightCount !== leftCount) {
-                return rightCount - leftCount;
-              }
-
-              return (
-                Number(right.current_stock || 0) -
-                Number(left.current_stock || 0)
-              );
-            })
-            .slice(0, TOP_PRODUCTS_SECTION_LIMIT)
-            .map((row) => {
-              const product = getInventoryProductRecord(row);
-
-              return {
-                id: row.id,
-                price: row.price,
-                store_id: row.store_id,
-                product_id: row.product_id,
-                name: product?.name || "Unknown",
-                image_url: product?.image_url || null,
-                store_name:
-                  storeNameById.get(String(row.store_id)) || "Unknown Store",
-              };
-            });
+      if (locationResult.success) {
+        const userCoordinates = {
+          lat: locationResult.data.lat,
+          lng: locationResult.data.lng,
         };
 
-        const pidroPritoCategoryIds = new Set<number>();
-
-        for (const category of productCategoryRows || []) {
-          const categoryId = Number((category as any).id);
-          const categoryName = String((category as any).name || "")
-            .trim()
-            .toLowerCase();
-
-          if (!Number.isFinite(categoryId)) {
+        for (const store of activeStores) {
+          const storeCoordinates = getStoreCoordinates(store);
+          if (!storeCoordinates) {
             continue;
           }
 
-          if (
-            categoryName === PIDRO_PRITO_CATEGORY_NAME ||
-            categoryName.includes("pidro prito")
-          ) {
-            pidroPritoCategoryIds.add(categoryId);
-          }
-        }
-
-        if (pidroPritoCategoryIds.size === 0) {
-          pidroPritoCategoryIds.add(PIDRO_PRITO_CATEGORY_ID_FALLBACK);
-        }
-
-        const pidroPritoRows = safeInventoryRows.filter((row) => {
-          const product = getInventoryProductRecord(row);
-          const productCategoryId = Number(product?.category_id);
-
-          if (!Number.isFinite(productCategoryId)) {
-            return false;
-          }
-
-          return pidroPritoCategoryIds.has(productCategoryId);
-        });
-
-        const categoryNameById = new Map<number, string>();
-        for (const category of catData || []) {
-          categoryNameById.set(
-            Number((category as any).id),
-            String((category as any).name || ""),
+          distanceByStoreId.set(
+            store.id,
+            haversineDistanceKm(userCoordinates, storeCoordinates),
           );
         }
+      }
 
-        const isStoreInCategory = (
-          storeId: string,
-          categoryKeywords: string[],
-        ): boolean => {
-          const categoryIds = categoryIdsByStoreId.get(storeId) || [];
+      if (isMountedRef.current) {
+        const distanceSnapshot: Record<string, number | null> = {};
+        for (const store of activeStores) {
+          const computedDistance = distanceByStoreId.get(store.id);
+          distanceSnapshot[store.id] =
+            typeof computedDistance === "number" &&
+            Number.isFinite(computedDistance)
+              ? computedDistance
+              : null;
+        }
+        setNearbyStoreDistanceKmById(distanceSnapshot);
+      }
 
-          return categoryIds.some((categoryId) => {
-            const categoryName =
-              categoryNameById.get(Number(categoryId))?.toLowerCase() || "";
-            return categoryKeywords.some((keyword) =>
-              categoryName.includes(keyword.toLowerCase()),
-            );
-          });
+      const distanceSortedStores = [...activeStores].sort((left, right) => {
+        const leftDistance = distanceByStoreId.get(left.id);
+        const rightDistance = distanceByStoreId.get(right.id);
+
+        const leftHasDistance =
+          typeof leftDistance === "number" && Number.isFinite(leftDistance);
+        const rightHasDistance =
+          typeof rightDistance === "number" && Number.isFinite(rightDistance);
+
+        if (leftHasDistance && rightHasDistance) {
+          return (leftDistance as number) - (rightDistance as number);
+        }
+
+        if (leftHasDistance) return -1;
+        if (rightHasDistance) return 1;
+
+        return left.name.localeCompare(right.name);
+      });
+
+      const nearbyStoreScope = distanceSortedStores.slice(
+        0,
+        NEARBY_STORE_LIMIT,
+      );
+
+      if (isMountedRef.current) {
+        setNearbyStores(nearbyStoreScope.slice(0, 5));
+      }
+
+      const nearbyStoreIds = nearbyStoreScope.map((store) => store.id);
+      const nearbyInventoryRows =
+        nearbyStoreIds.length > 0
+          ? safeInventoryRows.filter((row) =>
+              nearbyStoreIds.includes(String(row.store_id)),
+            )
+          : [];
+
+      if (nearbyInventoryRows.length > 0 && isMountedRef.current) {
+        const inStockByNearestStore = new Map<number, any>();
+
+        const getStoreDistance = (storeId: string) => {
+          const distance = distanceByStoreId.get(storeId);
+          if (typeof distance === "number" && Number.isFinite(distance)) {
+            return distance;
+          }
+          return Number.POSITIVE_INFINITY;
         };
 
-        const storeOrderCountByStoreId = new Map<string, number>();
-
-        for (const order of storeOrderRows || []) {
-          const storeId = String((order as any).store_id);
-          storeOrderCountByStoreId.set(
-            storeId,
-            (storeOrderCountByStoreId.get(storeId) || 0) + 1,
-          );
-        }
-
-        const getTopStoreByCategory = (categoryKeywords: string[]) => {
-          const candidateStores = activeStores.filter((store) =>
-            isStoreInCategory(store.id, categoryKeywords),
-          );
-
-          if (candidateStores.length === 0) {
-            return null;
+        for (const item of nearbyInventoryRows) {
+          const productId = Number(item.product_id);
+          if (!Number.isFinite(productId)) {
+            continue;
           }
 
-          return candidateStores.sort((left, right) => {
-            const leftCount = storeOrderCountByStoreId.get(left.id) || 0;
-            const rightCount = storeOrderCountByStoreId.get(right.id) || 0;
+          const existingItem = inStockByNearestStore.get(productId);
+          if (!existingItem) {
+            inStockByNearestStore.set(productId, item);
+            continue;
+          }
+
+          const existingDistance = getStoreDistance(
+            String(existingItem.store_id),
+          );
+          const currentDistance = getStoreDistance(String(item.store_id));
+
+          if (
+            currentDistance < existingDistance ||
+            (currentDistance === existingDistance &&
+              Number(item.current_stock || 0) >
+                Number(existingItem.current_stock || 0))
+          ) {
+            inStockByNearestStore.set(productId, item);
+          }
+        }
+
+        const candidateItems = Array.from(inStockByNearestStore.values());
+        const hasUserHistory = userOrderProductCounts.size > 0;
+        const globalOrderProductCounts = topSectionOrderCounts;
+
+        const rankedItems = candidateItems.sort((left, right) => {
+          const leftProductId = Number(left.product_id);
+          const rightProductId = Number(right.product_id);
+
+          const leftUserCount =
+            userOrderProductCounts.get(leftProductId) || 0;
+          const rightUserCount =
+            userOrderProductCounts.get(rightProductId) || 0;
+
+          if (hasUserHistory && rightUserCount !== leftUserCount) {
+            return rightUserCount - leftUserCount;
+          }
+
+          const leftGlobalCount =
+            globalOrderProductCounts.get(leftProductId) || 0;
+          const rightGlobalCount =
+            globalOrderProductCounts.get(rightProductId) || 0;
+
+          if (rightGlobalCount !== leftGlobalCount) {
+            return rightGlobalCount - leftGlobalCount;
+          }
+
+          const leftDistance = getStoreDistance(String(left.store_id));
+          const rightDistance = getStoreDistance(String(right.store_id));
+
+          if (leftDistance !== rightDistance) {
+            return leftDistance - rightDistance;
+          }
+
+          return (
+            Number(right.current_stock || 0) - Number(left.current_stock || 0)
+          );
+        });
+
+        setForYouItems(
+          rankedItems.slice(0, FOR_YOU_LIMIT).map((item) => ({
+            id: item.id,
+            price: item.price,
+            store_id: item.store_id,
+            product_id: item.product_id,
+            name:
+              (Array.isArray(item.products)
+                ? item.products[0]?.name
+                : item.products?.name) || "Unknown",
+            image_url:
+              (Array.isArray(item.products)
+                ? item.products[0]?.image_url
+                : item.products?.image_url) || null,
+          })),
+        );
+      } else if (isMountedRef.current) {
+        setForYouItems([]);
+      }
+
+      const categoryIdsByStoreId = new Map<string, number[]>();
+      for (const relation of storeCategoryRelations || []) {
+        const storeId = String((relation as any).store_id);
+        const categoryId = Number((relation as any).category_id);
+
+        if (!categoryIdsByStoreId.has(storeId)) {
+          categoryIdsByStoreId.set(storeId, []);
+        }
+
+        const categoryIds = categoryIdsByStoreId.get(storeId);
+        if (categoryIds && Number.isFinite(categoryId)) {
+          categoryIds.push(categoryId);
+        }
+      }
+
+      const storeNameById = new Map<string, string>();
+      for (const store of activeStores) {
+        storeNameById.set(store.id, store.name);
+      }
+
+      const buildTopProductsFromRows = (
+        rows: any[],
+        orderCounts: Map<number, number>,
+      ) => {
+        const productById = new Map<number, any>();
+
+        for (const row of rows) {
+          const productId = Number(row.product_id);
+          if (!Number.isFinite(productId)) {
+            continue;
+          }
+
+          const existing = productById.get(productId);
+          if (
+            !existing ||
+            Number(row.current_stock || 0) >
+              Number(existing.current_stock || 0)
+          ) {
+            productById.set(productId, row);
+          }
+        }
+
+        return Array.from(productById.values())
+          .sort((left, right) => {
+            const leftCount = orderCounts.get(Number(left.product_id)) || 0;
+            const rightCount = orderCounts.get(Number(right.product_id)) || 0;
+
             if (rightCount !== leftCount) {
               return rightCount - leftCount;
             }
 
-            return left.name.localeCompare(right.name);
-          })[0];
-        };
-
-        const topCommissaryStore = getTopStoreByCategory([
-          "commissary",
-          "comissary",
-        ]);
-        const topDistributorStore = getTopStoreByCategory(["distributor"]);
-
-        const topStoreIds = [
-          topCommissaryStore?.id,
-          topDistributorStore?.id,
-        ].filter((value): value is string => Boolean(value));
-
-        const storeIdByOrderId = new Map<string, string>();
-        for (const order of storeOrderRows || []) {
-          const orderStoreId = String((order as any).store_id);
-          if (topStoreIds.includes(orderStoreId)) {
-            storeIdByOrderId.set(String((order as any).id), orderStoreId);
-          }
-        }
-
-        const orderCountsByStoreId = new Map<string, Map<number, number>>();
-
-        if (storeIdByOrderId.size > 0) {
-          const orderItemsResult = await homeApi.getOrderItemsByOrderIds(
-            Array.from(storeIdByOrderId.keys()),
-          );
-
-          if (!orderItemsResult.success) {
-            throw new Error(
-              orderItemsResult.error ||
-                "Failed to load top store order item counts.",
+            return (
+              Number(right.current_stock || 0) -
+              Number(left.current_stock || 0)
             );
-          }
+          })
+          .slice(0, TOP_PRODUCTS_SECTION_LIMIT)
+          .map((row) => {
+            const product = getInventoryProductRecord(row);
 
-          for (const row of (orderItemsResult.data ||
-            []) as HomeOrderItemRow[]) {
-            const orderId = String(row.order_id);
-            const storeId = storeIdByOrderId.get(orderId);
-            const productId = Number(row.product_id);
-            const quantity = Number(row.quantity || 0);
+            return {
+              id: row.id,
+              price: row.price,
+              store_id: row.store_id,
+              product_id: row.product_id,
+              name: product?.name || "Unknown",
+              image_url: product?.image_url || null,
+              store_name:
+                storeNameById.get(String(row.store_id)) || "Unknown Store",
+            };
+          });
+      };
 
-            if (
-              !storeId ||
-              !Number.isFinite(productId) ||
-              !Number.isFinite(quantity)
-            ) {
-              continue;
-            }
+      const pidroPritoCategoryIds = new Set<number>();
 
-            if (!orderCountsByStoreId.has(storeId)) {
-              orderCountsByStoreId.set(storeId, new Map<number, number>());
-            }
+      for (const category of productCategoryRows || []) {
+        const categoryId = Number((category as any).id);
+        const categoryName = String((category as any).name || "")
+          .trim()
+          .toLowerCase();
 
-            const counts = orderCountsByStoreId.get(storeId);
-            if (!counts) {
-              continue;
-            }
-
-            counts.set(productId, (counts.get(productId) || 0) + quantity);
-          }
+        if (!Number.isFinite(categoryId)) {
+          continue;
         }
 
-        const commissaryRows = topCommissaryStore
-          ? safeInventoryRows.filter(
-              (row) => String(row.store_id) === topCommissaryStore.id,
-            )
-          : [];
-
-        const distributorRows = topDistributorStore
-          ? safeInventoryRows.filter(
-              (row) => String(row.store_id) === topDistributorStore.id,
-            )
-          : [];
-
-        if (isMounted) {
-          setPidroPritoProducts(
-            buildTopProductsFromRows(pidroPritoRows, topSectionOrderCounts),
-          );
-          setTopCommissaryProducts(
-            buildTopProductsFromRows(
-              commissaryRows,
-              orderCountsByStoreId.get(topCommissaryStore?.id || "") ||
-                new Map<number, number>(),
-            ),
-          );
-          setTopDistributorProducts(
-            buildTopProductsFromRows(
-              distributorRows,
-              orderCountsByStoreId.get(topDistributorStore?.id || "") ||
-                new Map<number, number>(),
-            ),
-          );
-          setTopCommissaryStoreName(topCommissaryStore?.name || "");
+        if (
+          categoryName === PIDRO_PRITO_CATEGORY_NAME ||
+          categoryName.includes("pidro prito")
+        ) {
+          pidroPritoCategoryIds.add(categoryId);
         }
-      } catch (error) {
-        console.error("Error fetching home data:", error);
-      } finally {
-        if (isMounted) setLoading(false);
       }
-    };
 
-    fetchHomeData();
+      if (pidroPritoCategoryIds.size === 0) {
+        pidroPritoCategoryIds.add(PIDRO_PRITO_CATEGORY_ID_FALLBACK);
+      }
+
+      const pidroPritoRows = safeInventoryRows.filter((row) => {
+        const product = getInventoryProductRecord(row);
+        const productCategoryId = Number(product?.category_id);
+
+        if (!Number.isFinite(productCategoryId)) {
+          return false;
+        }
+
+        return pidroPritoCategoryIds.has(productCategoryId);
+      });
+
+      const categoryNameById = new Map<number, string>();
+      for (const category of catData || []) {
+        categoryNameById.set(
+          Number((category as any).id),
+          String((category as any).name || ""),
+        );
+      }
+
+      const isStoreInCategory = (
+        storeId: string,
+        categoryKeywords: string[],
+      ): boolean => {
+        const categoryIds = categoryIdsByStoreId.get(storeId) || [];
+
+        return categoryIds.some((categoryId) => {
+          const categoryName =
+            categoryNameById.get(Number(categoryId))?.toLowerCase() || "";
+          return categoryKeywords.some((keyword) =>
+            categoryName.includes(keyword.toLowerCase()),
+          );
+        });
+      };
+
+      const storeOrderCountByStoreId = new Map<string, number>();
+
+      for (const order of storeOrderRows || []) {
+        const storeId = String((order as any).store_id);
+        storeOrderCountByStoreId.set(
+          storeId,
+          (storeOrderCountByStoreId.get(storeId) || 0) + 1,
+        );
+      }
+
+      const getTopStoreByCategory = (categoryKeywords: string[]) => {
+        const candidateStores = activeStores.filter((store) =>
+          isStoreInCategory(store.id, categoryKeywords),
+        );
+
+        if (candidateStores.length === 0) {
+          return null;
+        }
+
+        return candidateStores.sort((left, right) => {
+          const leftCount = storeOrderCountByStoreId.get(left.id) || 0;
+          const rightCount = storeOrderCountByStoreId.get(right.id) || 0;
+          if (rightCount !== leftCount) {
+            return rightCount - leftCount;
+          }
+
+          return left.name.localeCompare(right.name);
+        })[0];
+      };
+
+      const topCommissaryStore = getTopStoreByCategory([
+        "commissary",
+        "comissary",
+      ]);
+      const topDistributorStore = getTopStoreByCategory(["distributor"]);
+
+      const topStoreIds = [
+        topCommissaryStore?.id,
+        topDistributorStore?.id,
+      ].filter((value): value is string => Boolean(value));
+
+      const storeIdByOrderId = new Map<string, string>();
+      for (const order of storeOrderRows || []) {
+        const orderStoreId = String((order as any).store_id);
+        if (topStoreIds.includes(orderStoreId)) {
+          storeIdByOrderId.set(String((order as any).id), orderStoreId);
+        }
+      }
+
+      const orderCountsByStoreId = new Map<string, Map<number, number>>();
+
+      if (storeIdByOrderId.size > 0) {
+        const orderItemsResult = await homeApi.getOrderItemsByOrderIds(
+          Array.from(storeIdByOrderId.keys()),
+        );
+
+        if (!orderItemsResult.success) {
+          throw new Error(
+            orderItemsResult.error ||
+              "Failed to load top store order item counts.",
+          );
+        }
+
+        for (const row of (orderItemsResult.data ||
+          []) as HomeOrderItemRow[]) {
+          const orderId = String(row.order_id);
+          const storeId = storeIdByOrderId.get(orderId);
+          const productId = Number(row.product_id);
+          const quantity = Number(row.quantity || 0);
+
+          if (
+            !storeId ||
+            !Number.isFinite(productId) ||
+            !Number.isFinite(quantity)
+          ) {
+            continue;
+          }
+
+          if (!orderCountsByStoreId.has(storeId)) {
+            orderCountsByStoreId.set(storeId, new Map<number, number>());
+          }
+
+          const counts = orderCountsByStoreId.get(storeId);
+          if (!counts) {
+            continue;
+          }
+
+          counts.set(productId, (counts.get(productId) || 0) + quantity);
+        }
+      }
+
+      const commissaryRows = topCommissaryStore
+        ? safeInventoryRows.filter(
+            (row) => String(row.store_id) === topCommissaryStore.id,
+          )
+        : [];
+
+      const distributorRows = topDistributorStore
+        ? safeInventoryRows.filter(
+            (row) => String(row.store_id) === topDistributorStore.id,
+          )
+        : [];
+
+      if (isMountedRef.current) {
+        setPidroPritoProducts(
+          buildTopProductsFromRows(pidroPritoRows, topSectionOrderCounts),
+        );
+        setTopCommissaryProducts(
+          buildTopProductsFromRows(
+            commissaryRows,
+            orderCountsByStoreId.get(topCommissaryStore?.id || "") ||
+              new Map<number, number>(),
+          ),
+        );
+        setTopDistributorProducts(
+          buildTopProductsFromRows(
+            distributorRows,
+            orderCountsByStoreId.get(topDistributorStore?.id || "") ||
+              new Map<number, number>(),
+          ),
+        );
+        setTopCommissaryStoreName(topCommissaryStore?.name || "");
+      }
+    } catch (error) {
+      console.error("Error fetching home data:", error);
+    } finally {
+      if (isMountedRef.current) setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    fetchHomeData(true);
     return () => {
-      isMounted = false;
+      isMountedRef.current = false;
     };
   }, [profile?.id]);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await fetchHomeData(false);
+    setRefreshing(false);
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -712,6 +723,14 @@ export default function HomeScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={["#2F5A44"]}
+            tintColor="#2F5A44"
+          />
+        }
       >
         {loading ? (
           <View style={styles.loadingContainer}>

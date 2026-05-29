@@ -8,6 +8,7 @@ import {
     ActivityIndicator,
     Image,
     Alert,
+    RefreshControl,
 } from 'react-native';
 import { useRoute, RouteProp, useNavigation } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
@@ -67,13 +68,17 @@ export const OrderDetailScreen: React.FC = () => {
 
     const [order, setOrder] = useState<OrderDetails | null>(null);
     const [loading, setLoading] = useState(true);
+    const [refreshing, setRefreshing] = useState(false);
 
     useEffect(() => {
-        fetchOrderDetails();
+        fetchOrderDetails(true);
     }, [orderId]);
 
-    const fetchOrderDetails = async () => {
+    const fetchOrderDetails = async (showFullScreenLoading = true) => {
         try {
+            if (showFullScreenLoading) {
+                setLoading(true);
+            }
             const { data, error } = await supabase
                 .from('orders')
                 .select(`
@@ -127,6 +132,12 @@ export const OrderDetailScreen: React.FC = () => {
         } finally {
             setLoading(false);
         }
+    };
+
+    const onRefresh = async () => {
+        setRefreshing(true);
+        await fetchOrderDetails(false);
+        setRefreshing(false);
     };
 
     const getStatusConfig = (status: OrderStatus) => {
@@ -208,7 +219,17 @@ export const OrderDetailScreen: React.FC = () => {
                 <View style={{ width: 24 }} />
             </View>
 
-            <ScrollView contentContainerStyle={styles.content}>
+            <ScrollView
+                contentContainerStyle={styles.content}
+                refreshControl={
+                    <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        colors={["#2F5A44"]}
+                        tintColor="#2F5A44"
+                    />
+                }
+            >
 
                 {/* Status Card */}
                 <View style={styles.card}>

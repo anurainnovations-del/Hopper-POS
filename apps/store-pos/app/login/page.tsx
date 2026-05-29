@@ -97,8 +97,8 @@ export default function LoginPage() {
     =============================== */
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[var(--accent)]">
-                <div className="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+            <div className="min-h-screen flex items-center justify-center bg-slate-50">
+                <div className="w-10 h-10 border-4 border-black border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
     }
@@ -110,8 +110,8 @@ export default function LoginPage() {
         (isAdminRole(profile.role) || currentStore)
     ) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[var(--accent)]">
-                <div className="w-10 h-10 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+            <div className="min-h-screen flex items-center justify-center bg-slate-50">
+                <div className="w-10 h-10 border-4 border-black border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
     }
@@ -120,16 +120,20 @@ export default function LoginPage() {
        LOGIN FORM
     =============================== */
     return (
-        <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[var(--accent)]">
+        <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
             <div className="w-full max-w-md">
-                {/* Logo */}
+                {/* Logo Banner */}
                 <div className="text-center mb-8 pos-fade-in-up">
-                    <div className="w-24 h-24 mx-auto mb-4 bg-white rounded-3xl flex items-center justify-center shadow-lg pos-float p-4">
-                        <Image src="/logo_placeholder.svg" width={64} height={64} alt="Hopper Logo" className="object-contain" />
+                    <div className="relative w-full h-24 mx-auto mb-2">
+                        <Image 
+                            src="/banner.svg" 
+                            fill 
+                            priority 
+                            alt="Hopper Logo Banner" 
+                            className="object-contain" 
+                        />
                     </div>
-                    <h1 className="text-white text-4xl font-black tracking-wide">HOPPER</h1>
-                    <h1 className="text-white text-4xl font-black tracking-wide">POS</h1>
-                    <p className="text-white/60 text-xs mt-2 uppercase tracking-wider">
+                    <p className="text-gray-400 text-xs mt-2 uppercase tracking-wider font-semibold">
                         Store Dashboard
                     </p>
                 </div>
@@ -146,7 +150,7 @@ export default function LoginPage() {
                                 setCredentials(prev => ({ ...prev, email: e.target.value }));
                                 if (error) setError('');
                             }}
-                            className="w-full pl-12 pr-4 py-4 bg-white/95 rounded-xl text-base font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50 shadow-sm"
+                            className="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-xl text-base font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-400 shadow-sm transition-all"
                             placeholder="Email address"
                             disabled={isLoading}
                             autoComplete="email"
@@ -163,7 +167,7 @@ export default function LoginPage() {
                                 setCredentials(prev => ({ ...prev, password: e.target.value }));
                                 if (error) setError('');
                             }}
-                            className="w-full pl-12 pr-12 py-4 bg-white/95 rounded-xl text-base font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50 shadow-sm"
+                            className="w-full pl-12 pr-12 py-4 bg-white border border-gray-200 rounded-xl text-base font-medium text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-400 shadow-sm transition-all"
                             placeholder="Password"
                             disabled={isLoading}
                             autoComplete="current-password"
@@ -185,15 +189,15 @@ export default function LoginPage() {
                                 type="checkbox"
                                 checked={rememberMe}
                                 onChange={(e) => setRememberMe(e.target.checked)}
-                                className="w-4 h-4 rounded border-white/30 bg-white/20 accent-white"
+                                className="w-4 h-4 rounded border-gray-300 text-black focus:ring-black accent-black"
                             />
-                            <span className="ml-2 text-white text-sm font-medium">
+                            <span className="ml-2 text-gray-600 text-sm font-medium group-hover:text-gray-900 transition-colors">
                                 Remember me
                             </span>
                         </label>
                         <Link
                             href="/forgot-password"
-                            className="text-white/70 text-sm font-medium hover:text-white transition-colors"
+                            className="text-gray-500 text-sm font-medium hover:text-gray-900 transition-colors"
                         >
                             Forgot password?
                         </Link>
@@ -201,8 +205,8 @@ export default function LoginPage() {
 
                     {/* Error */}
                     {error && (
-                        <div className="bg-white/20 rounded-xl p-3 text-center border border-white/10 pos-fade-in-up">
-                            <span className="text-sm text-white font-medium">{error}</span>
+                        <div className="bg-red-50 text-red-600 rounded-xl p-3 text-center border border-red-100 pos-fade-in-up">
+                            <span className="text-sm font-medium">{error}</span>
                         </div>
                     )}
 
@@ -211,14 +215,14 @@ export default function LoginPage() {
                         type="submit"
                         disabled={isLoading}
                         className={`w-full py-4 rounded-xl font-bold text-lg transition-all shadow-lg pos-fade-in-up pos-stagger-4 active:scale-[0.97] ${isLoading
-                            ? 'bg-gray-400 text-gray-200 cursor-not-allowed'
-                            : 'bg-[#2C2C2C] text-white hover:bg-black'
+                            ? 'bg-gray-300 text-gray-500 cursor-not-allowed shadow-none'
+                            : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-dark)]'
                             }`}
                     >
                         {isLoading ? 'Signing in…' : 'Sign In'}
                     </button>
 
-                    <p className="text-center text-white/50 text-xs pt-4">
+                    <p className="text-center text-gray-400 text-xs pt-4">
                         Hopper POS – Store Dashboard v1.0
                     </p>
                 </form>

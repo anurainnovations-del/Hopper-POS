@@ -8,3 +8,5 @@ export { CategoryChip } from "./CategoryChip";
 export { PromoCard } from "./PromoCard";
 export { EditProfileModal } from "./EditProfileModal";
 export { ProductCard, type ProductCardData } from "./ProductCard";
+export { BrandBanner } from "./BrandBanner";
+

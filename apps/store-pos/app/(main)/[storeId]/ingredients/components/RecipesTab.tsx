@@ -40,7 +40,7 @@ export default function RecipesTab({ storeId }: { storeId: string }) {
         setLoadingRecipe(true);
         const res = await getProductRecipe(id);
         if (res.success) {
-            const mapped = res.data.map(r => {
+            const mapped = res.data.map((r: any) => {
                 const globalItem = globalIngredients.find(g => g.id === r.ingredient_id);
                 return {
                     ingredient_id: r.ingredient_id,

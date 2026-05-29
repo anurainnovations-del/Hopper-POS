@@ -3,13 +3,14 @@
 
 /** @type {import('expo/config').ExpoConfig} */
 const config = {
-  name: "customer-app",
-  slug: "customer-app",
+  name: "Hopper",
+  slug: "hopper-delivery",
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
-  scheme: "customerapp",
+  scheme: "hopper",
+  owner: "hopper-foodcommerce",
   platforms: ["ios", "android", "web"],
   splash: {
     image: "./assets/splash-icon.png",
@@ -52,8 +53,11 @@ const config = {
   },
   extra: {
     eas: {
-      projectId: "48923ea1-7d36-4150-bfd6-903b9c4e2d38",
+      projectId: "ac6dea5b-c7a7-4aac-8f54-95555b8508b8",
     },
+    supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL,
+    supabaseAnonKey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
+    mapsApiKey: process.env.EXPO_PUBLIC_MAPS_API_KEY,
   },
   runtimeVersion: {
     policy: "appVersion",
@@ -63,9 +67,9 @@ const config = {
     [
       "react-native-maps",
       {
-        androidGoogleMapsApiKey: process.env.EXPO_PUBLIC_MAPS_API_KEY,
-      },
-    ],
+        "androidGoogleMapsApiKey": process.env.EXPO_PUBLIC_MAPS_API_KEY
+      }
+    ]
   ],
   updates: {
     url: "https://u.expo.dev/48923ea1-7d36-4150-bfd6-903b9c4e2d38",

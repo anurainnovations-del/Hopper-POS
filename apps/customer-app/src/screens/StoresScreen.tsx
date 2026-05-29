@@ -8,6 +8,7 @@ import {
   TextInput,
   Image,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import {
@@ -35,7 +36,6 @@ interface StoreItem {
   is_active: boolean;
   coordinates: { x: number; y: number } | null;
   category_ids: number[];
-  type: string | null;
 }
 
 const DEFAULT_BANNER =
@@ -59,48 +59,59 @@ export const StoresScreen: React.FC = () => {
   const [userLng, setUserLng] = useState<number | null>(null);
   const navigation = useNavigation<NativeStackNavigationProp<MainStackParamList>>();
   const insets = useSafeAreaInsets();
+  const [refreshing, setRefreshing] = useState(false);
+
+  const init = async (showFullScreenLoading = true) => {
+    if (showFullScreenLoading) {
+      setLoading(true);
+    }
+    // Location (best effort)
+    const locResult = await locationService.getBestEffortLocation();
+    if (locResult.success) {
+      setUserLat(locResult.data.lat);
+      setUserLng(locResult.data.lng);
+    }
+
+    // Categories
+    const { data: catData } = await supabase
+      .from("store_categories")
+      .select("id, name, created_at, updated_at")
+      .order("name");
+    if (catData) setCategories(catData as StoreCategory[]);
+
+    // Stores with category join
+    try {
+      const { data, error } = await supabase
+        .from("stores")
+        .select(`id, name, address, image_url, is_open, is_active, coordinates, store_category_relations(category_id)`)
+        .eq("is_active", true)
+        .order("name");
+
+      if (error) {
+        console.error("Error fetching stores:", error);
+      } else if (data) {
+        const formatted = data.map((d: any) => ({
+          ...d,
+          category_ids: d.store_category_relations?.map((r: any) => r.category_id) || []
+        }));
+        setStores(formatted as StoreItem[]);
+      }
+    } catch (e) {
+      console.error("Exception fetching stores:", e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const init = async () => {
-      // Location (best effort)
-      const locResult = await locationService.getBestEffortLocation();
-      if (locResult.success) {
-        setUserLat(locResult.data.lat);
-        setUserLng(locResult.data.lng);
-      }
-
-      // Categories
-      const { data: catData } = await supabase
-        .from("store_categories")
-        .select("id, name, created_at, updated_at")
-        .order("name");
-      if (catData) setCategories(catData as StoreCategory[]);
-
-      // Stores with category join
-      try {
-        const { data, error } = await supabase
-          .from("stores")
-          .select(`id, name, address, image_url, is_open, is_active, coordinates, type, store_category_relations(category_id)`)
-          .eq("is_active", true)
-          .order("name");
-
-        if (error) {
-          console.error("Error fetching stores:", error);
-        } else if (data) {
-          const formatted = data.map((d: any) => ({
-            ...d,
-            category_ids: d.store_category_relations?.map((r: any) => r.category_id) || []
-          }));
-          setStores(formatted as StoreItem[]);
-        }
-      } catch (e) {
-        console.error("Exception fetching stores:", e);
-      } finally {
-        setLoading(false);
-      }
-    };
-    init();
+    init(true);
   }, []);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await init(false);
+    setRefreshing(false);
+  };
 
   const getDistance = (store: StoreItem): number => {
     if (userLat !== null && userLng !== null) {
@@ -161,6 +172,14 @@ export const StoresScreen: React.FC = () => {
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={handleRefresh}
+              colors={["#2F5A44"]}
+              tintColor="#2F5A44"
+            />
+          }
         >
           {/* Search + Filter */}
           <View style={styles.searchSection}>

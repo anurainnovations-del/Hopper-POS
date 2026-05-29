@@ -55,7 +55,7 @@ export default function ReportsTab({ storeId }: { storeId?: string }) {
             setOrderItems(itemsRes.data);
 
             // Extract unique product IDs
-            const productIds = Array.from(new Set(itemsRes.data.map(l => l.product_id)));
+            const productIds = Array.from(new Set(itemsRes.data.map((l: any) => l.product_id)));
             const newRatios: Record<number, any[]> = {};
 
             // Fetch ratios for products we have orders for

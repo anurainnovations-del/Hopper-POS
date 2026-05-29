@@ -11,26 +11,35 @@ BEGIN
 
   normalized_role := CASE requested_role
     WHEN 'RIDER' THEN 'RIDER'
-    WHEN 'STORE_OWNER' THEN 'STORE_OWNER'
-    WHEN 'MANAGER' THEN 'MANAGER'
+    WHEN 'STORE_OWNER' THEN 'OWNER'
+    WHEN 'OWNER' THEN 'OWNER'
+    WHEN 'MANAGER' THEN 'STAFF'
     WHEN 'STAFF' THEN 'STAFF'
     WHEN 'ADMIN' THEN 'ADMIN'
     WHEN 'SUPER_ADMIN' THEN 'SUPER_ADMIN'
     ELSE 'CUSTOMER'
   END;
 
-  INSERT INTO public.profiles (id, role, full_name, phone)
-  VALUES (
-    NEW.id,
-    normalized_role,
-    NEW.raw_user_meta_data->>'full_name',
-    NEW.raw_user_meta_data->>'phone'
-  )
-  ON CONFLICT (id) DO UPDATE
-  SET role = EXCLUDED.role,
-      full_name = COALESCE(EXCLUDED.full_name, public.profiles.full_name),
-      phone = COALESCE(EXCLUDED.phone, public.profiles.phone),
-      updated_at = NOW();
+  BEGIN
+    INSERT INTO public.profiles (id, role, full_name, phone)
+    VALUES (
+      NEW.id,
+      normalized_role::public.user_role,
+      NEW.raw_user_meta_data->>'full_name',
+      NEW.raw_user_meta_data->>'phone'
+    )
+    ON CONFLICT (id) DO UPDATE
+    SET role = EXCLUDED.role,
+        full_name = COALESCE(EXCLUDED.full_name, public.profiles.full_name),
+        phone = COALESCE(EXCLUDED.phone, public.profiles.phone),
+        updated_at = NOW();
+  EXCEPTION WHEN OTHERS THEN
+    RAISE EXCEPTION 'Database error saving user profile (ID: %, Role: %): % (SQLSTATE: %)',
+      NEW.id,
+      normalized_role,
+      SQLERRM,
+      SQLSTATE;
+  END;
 
   RETURN NEW;
 END;

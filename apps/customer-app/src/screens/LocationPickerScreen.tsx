@@ -15,7 +15,7 @@ import { StatusBar } from "expo-status-bar";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import type { RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import MapView, { PROVIDER_GOOGLE, Region } from "react-native-maps";
+import { InteractiveMap } from "@/components/InteractiveMap";
 import { ChevronLeft, LocateFixed, MapPin } from "lucide-react-native";
 import { locationService } from "@/services/location.service";
 import { deliveryAddressService } from "@/services/deliveryAddress.service";
@@ -29,6 +29,13 @@ type LocationPickerNavigationProp =
   NativeStackNavigationProp<MainStackParamList>;
 
 type LocationPickerRouteProp = RouteProp<MainStackParamList, "LocationPicker">;
+
+export interface Region {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+}
 
 const DEFAULT_REGION: Region = {
   latitude: 14.5995,
@@ -233,14 +240,10 @@ export const LocationPickerScreen: React.FC = () => {
       </View>
 
       <View style={styles.mapContainer}>
-        <MapView
+        <InteractiveMap
           style={styles.map}
-          provider={PROVIDER_GOOGLE}
           region={mapRegion}
           onRegionChangeComplete={setMapRegion}
-          showsUserLocation
-          showsMyLocationButton
-          loadingEnabled
         />
 
         <View pointerEvents="none" style={styles.centerMarker}>

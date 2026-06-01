@@ -206,7 +206,7 @@ export default function SidebarNav() {
 				{/* ─── Brand Header ─── */}
 				<div className="flex items-center gap-3 bg-accent px-6 py-5 text-white shrink-0">
 					<div className="flex-none w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
-						<Image src="/logo_placeholder.svg" width={24} height={24} alt="Hopper Logo" className="object-contain" />
+						<Image src="/logo.svg" width={24} height={24} alt="Hopper Logo" className="object-contain" />
 					</div>
 					<div>
 						<h1 className="font-bold text-lg leading-none tracking-tight">Hopper POS</h1>

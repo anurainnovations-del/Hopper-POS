@@ -3,7 +3,7 @@ Hopper - Multi-platform Delivery Application.
 
 ## Overview
 A comprehensive delivery platform consisting of three applications:
-- **Customer App** - Mobile app for customers to place orders
+- **Hopper App** - Mobile app for customers to place orders
 - **Rider App** - Mobile app for delivery riders
 - **Store POS** - Web-based point of sale system
 

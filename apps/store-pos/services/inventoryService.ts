@@ -93,6 +93,27 @@ export async function getProductRecipe(productId: number) {
 }
 
 /**
+ * Batch-fetch recipes for multiple products in a single query
+ */
+export async function batchGetProductRecipes(
+    productIds: number[]
+): Promise<Record<number, { ingredient_id: string; quantity_required: number }[]>> {
+    if (productIds.length === 0) return {};
+    const { data, error } = await supabase
+        .from('product_recipes')
+        .select('product_id, ingredient_id, quantity_required')
+        .in('product_id', productIds);
+    if (error || !data) return {};
+    return data.reduce((acc, row) => {
+        (acc[row.product_id] ??= []).push({
+            ingredient_id: row.ingredient_id,
+            quantity_required: row.quantity_required,
+        });
+        return acc;
+    }, {} as Record<number, { ingredient_id: string; quantity_required: number }[]>);
+}
+
+/**
  * Set recipe for a product (replaces all entries)
  */
 export async function setProductRecipe(productId: number, items: CreateProductRecipeInput[]) {

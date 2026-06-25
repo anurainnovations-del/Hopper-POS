@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import type { ProductCategory, ProductWithInventory } from '@hopper/types';
 import {
-    Plus,
     Search,
     Filter,
     Edit2,
@@ -17,7 +16,6 @@ import {
     XCircle,
     Beaker
 } from 'lucide-react';
-import AddFromCatalogModal from './components/AddFromCatalogModal';
 import EditInventoryModal from './components/EditInventoryModal';
 import { getCategories, getCategoryColor } from '@/services/categoryService';
 import { getProductsWithInventory, removeProductFromStore, updateStock, getProductRecipe, getStoreIngredients } from '@/services/inventoryService';
@@ -34,7 +32,6 @@ export default function ProductsPage() {
     const [categories, setCategories] = useState<ProductCategory[]>([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
-    const [showCatalogModal, setShowCatalogModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
     const [editingProduct, setEditingProduct] = useState<ProductWithInventory | null>(null);
     const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
@@ -102,13 +99,14 @@ export default function ProductsPage() {
     }, [currentStore]);
 
     const loadCategories = useCallback(async () => {
+        if (!currentStore) return;
         try {
-            const data = await getCategories();
+            const data = await getCategories(currentStore.id);
             setCategories(data);
         } catch (err) {
             console.error('Error loading categories:', err);
         }
-    }, []);
+    }, [currentStore]);
 
     useEffect(() => {
         if (!currentStore) return;
@@ -202,16 +200,8 @@ export default function ProductsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Store Inventory</h1>
-                    <p className="text-gray-500 text-sm mt-1">Manage products and stock levels for this store</p>
+                    <p className="text-gray-500 text-sm mt-1">Manage stock levels for this store</p>
                 </div>
-                {hasEditPermission && (
-                    <button
-                        onClick={() => setShowCatalogModal(true)}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-white text-sm font-bold rounded-xl hover:bg-black transition-all shadow-lg shadow-[var(--accent)]/20 active:scale-95">
-                        <Plus size={18} strokeWidth={3} />
-                        ADD FROM CATALOG
-                    </button>
-                )}
             </div>
 
             {/* Error Display */}
@@ -300,14 +290,8 @@ export default function ProductsPage() {
                     </div>
                     <h3 className="text-lg font-bold text-gray-900 mb-2">No products in inventory</h3>
                     <p className="text-gray-500 max-w-xs mx-auto mb-6">
-                        Add products from the global catalog to start managing your store&apos;s inventory.
+                        Go to <strong>Products</strong> to create products for this store.
                     </p>
-                    <button
-                        onClick={() => setShowCatalogModal(true)}
-                        className="text-[var(--accent)] font-semibold hover:underline"
-                    >
-                        Browse Product Catalog
-                    </button>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 pb-20">
@@ -420,16 +404,6 @@ export default function ProductsPage() {
                         );
                     })}
                 </div>
-            )}
-
-            {/* Add from Catalog Modal */}
-            {showCatalogModal && currentStore && (
-                <AddFromCatalogModal
-                    storeId={currentStore.id}
-                    existingProductIds={products.map(p => p.id)}
-                    onClose={() => setShowCatalogModal(false)}
-                    onSuccess={() => { setShowCatalogModal(false); loadProducts(); }}
-                />
             )}
 
             {/* Edit Inventory Modal */}

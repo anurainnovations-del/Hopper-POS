@@ -7,11 +7,12 @@ import { handleError } from '@hopper/api';
 
 interface AddCategoryModalProps {
     isOpen: boolean;
+    storeId: string;
     onClose: () => void;
     onSuccess: () => void;
 }
 
-export default function AddCategoryModal({ isOpen, onClose, onSuccess }: AddCategoryModalProps) {
+export default function AddCategoryModal({ isOpen, storeId, onClose, onSuccess }: AddCategoryModalProps) {
     const [name, setName] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -26,7 +27,7 @@ export default function AddCategoryModal({ isOpen, onClose, onSuccess }: AddCate
         setError(null);
 
         try {
-            await createCategory(name.trim());
+            await createCategory(name.trim(), storeId);
             setName('');
             onSuccess();
             onClose();

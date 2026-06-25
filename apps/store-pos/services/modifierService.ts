@@ -9,8 +9,8 @@ const modifiersAPI = createModifiersAPI(supabase);
 
 // ── Modifier Groups ──────────────────────────────────────
 
-export async function fetchModifierGroups(): Promise<ApiResult<ModifierGroup[]>> {
-    return modifiersAPI.getAllGroups();
+export async function fetchModifierGroups(storeId?: string): Promise<ApiResult<ModifierGroup[]>> {
+    return modifiersAPI.getAllGroups(storeId);
 }
 
 export async function createModifierGroup(input: {
@@ -18,6 +18,7 @@ export async function createModifierGroup(input: {
     description?: string;
     required?: boolean;
     max_selections?: number;
+    store_id?: string;
 }): Promise<ApiResult<ModifierGroup>> {
     const result = await modifiersAPI.createGroup(input);
     if (result.success) {
@@ -25,6 +26,7 @@ export async function createModifierGroup(input: {
             action: AUDIT_ACTIONS.CREATE,
             table_name: AUDIT_TABLES.MODIFIER_GROUPS,
             record_id: result.data.id,
+            store_id: input.store_id,
             new_values: input,
             description: `Created modifier group "${input.name}"`,
         });

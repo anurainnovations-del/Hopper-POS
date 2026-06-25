@@ -85,17 +85,16 @@ export function createProductsAPI(supabase: SupabaseClient) {
     },
 
     /**
-     * Get all products with their categories (for admin/global view)
+     * Get all products with their categories, optionally scoped to a store
      */
-    async getAllWithCategories(): Promise<ApiResult<ProductWithInventory[]>> {
+    async getAllWithCategories(storeId?: string): Promise<ApiResult<ProductWithInventory[]>> {
       try {
-        const { data, error } = await supabase
+        let query = supabase
           .from('products')
-          .select(`
-            *,
-            category:product_categories(id, name)
-          `)
+          .select(`*, category:product_categories(id, name)`)
           .order('created_at', { ascending: false });
+        if (storeId) query = query.eq('store_id', storeId);
+        const { data, error } = await query;
 
         if (error) throw error;
 

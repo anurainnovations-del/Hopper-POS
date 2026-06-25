@@ -88,6 +88,7 @@ export interface Store {
 
 export interface Product {
   id: number; // Changed from string to number (bigint)
+  store_id: string | null;
   name: string;
   description: string | null;
   category_id: number | null; // FK to product_categories
@@ -98,6 +99,7 @@ export interface Product {
 
 export interface ProductCategory {
   id: number;
+  store_id: string | null;
   name: string | null;
   created_at: string;
   updated_at: string;
@@ -114,6 +116,7 @@ export interface StoreInventory {
 
 export interface RawIngredient {
   id: string;
+  store_id: string | null;
   name: string;
   unit: string;
   created_at: string;
@@ -194,6 +197,7 @@ export interface OrderItem {
 // Add-on / Modifier types
 export interface ModifierGroup {
   id: string;
+  store_id: string | null;
   name: string;
   description: string | null;
   required: boolean;

@@ -17,12 +17,10 @@ import {
 	ShoppingBag,
 	Users,
 	Loader2,
-	Beaker,
 	ScrollText,
 	SlidersHorizontal,
 	BarChart3,
 	ChefHat,
-	Tag,
 	Wallet,
 } from "lucide-react";
 import { PagePermissions } from "@/contexts/PermissionContext";
@@ -50,8 +48,15 @@ const storeNavGroups: NavGroup[] = [
 			{ href: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, permission: PagePermissions.DASHBOARD },
 			{ href: 'store', label: 'Store POS', icon: Store, permission: PagePermissions.STORE_POS },
 			{ href: 'inventory', label: 'Inventory', icon: Package, permission: PagePermissions.INVENTORY },
-			{ href: 'ingredients', label: 'Kitchen', icon: ChefHat, permission: PagePermissions.INVENTORY },
 			{ href: 'orders', label: 'Orders', icon: ClipboardList, permission: PagePermissions.ORDERS },
+		],
+	},
+	{
+		label: 'Catalog',
+		items: [
+			{ href: 'products', label: 'Products', icon: ShoppingBag, permission: PagePermissions.PRODUCTS },
+			{ href: 'modifiers', label: 'Modifiers', icon: SlidersHorizontal, permission: PagePermissions.MODIFIERS },
+			{ href: 'ingredients', label: 'Kitchen', icon: ChefHat, permission: PagePermissions.INVENTORY },
 		],
 	},
 	{
@@ -73,9 +78,6 @@ const adminNavGroups: NavGroup[] = [
 		label: 'Catalog & Stores',
 		items: [
 			{ href: '/admin/stores', label: 'Manage Stores', icon: Store, permission: PagePermissions.STORES },
-			{ href: '/admin/products', label: 'Product Catalog', icon: Package, permission: PagePermissions.PRODUCTS },
-			{ href: '/admin/ingredients', label: 'Ingredients', icon: Beaker, permission: PagePermissions.PRODUCTS },
-			{ href: '/admin/modifiers', label: 'Modifiers', icon: SlidersHorizontal, permission: PagePermissions.MODIFIERS },
 			{ href: '/admin/inventory-monitoring', label: 'Inventory Monitor', icon: BarChart3, permission: PagePermissions.INVENTORY },
 			{ href: '/admin/usage-reports', label: 'Global Usage', icon: ClipboardList, permission: PagePermissions.INVENTORY },
 		],

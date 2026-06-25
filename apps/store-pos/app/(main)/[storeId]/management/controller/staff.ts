@@ -186,7 +186,8 @@ export async function createStaffInvitation(staffData: {
       .delete()
       .eq("email", staffData.email);
 
-    // ✅ Insert new invite
+    // ✅ Insert new invite (expires 7 days from now)
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
     const { data: staff, error } = await supabase
       .from("new_staff")
       .insert([
@@ -196,6 +197,7 @@ export async function createStaffInvitation(staffData: {
           phone: staffData.phone,
           role: staffData.role,
           store_id: staffData.store_id,
+          expires_at: expiresAt,
         },
       ])
       .select("id, full_name, email, role, store_id")

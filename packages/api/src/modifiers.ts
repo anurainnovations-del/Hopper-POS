@@ -9,12 +9,11 @@ export function createModifiersAPI(supabase: SupabaseClient) {
     return {
         // ── Modifier Groups ──────────────────────────────────────
 
-        async getAllGroups(): Promise<ApiResult<ModifierGroup[]>> {
+        async getAllGroups(storeId?: string): Promise<ApiResult<ModifierGroup[]>> {
             try {
-                const { data, error } = await supabase
-                    .from('modifier_groups')
-                    .select('*, modifiers(*)') 
-                    .order('name');
+                let query = supabase.from('modifier_groups').select('*, modifiers(*)').order('name');
+                if (storeId) query = query.eq('store_id', storeId);
+                const { data, error } = await query;
 
                 if (error) throw error;
 
@@ -30,7 +29,7 @@ export function createModifiersAPI(supabase: SupabaseClient) {
             }
         },
 
-        async createGroup(input: { name: string; description?: string; required?: boolean; max_selections?: number }): Promise<ApiResult<ModifierGroup>> {
+        async createGroup(input: { name: string; description?: string; required?: boolean; max_selections?: number; store_id?: string }): Promise<ApiResult<ModifierGroup>> {
             try {
                 const { data, error } = await supabase
                     .from('modifier_groups')
@@ -39,6 +38,7 @@ export function createModifiersAPI(supabase: SupabaseClient) {
                         description: input.description ?? null,
                         required: input.required ?? false,
                         max_selections: input.max_selections ?? 1,
+                        store_id: input.store_id ?? null,
                     })
                     .select()
                     .single();

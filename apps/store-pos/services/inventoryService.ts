@@ -18,25 +18,41 @@ export async function getProductsWithInventory(storeId: string) {
 }
 
 /**
- * Get all products with categories (global catalog, no store filter)
+ * Get all products with categories, optionally scoped to a store
  */
-export async function getAllProducts() {
-    return await productsAPI.getAllWithCategories();
+export async function getAllProducts(storeId?: string) {
+    return await productsAPI.getAllWithCategories(storeId);
 }
 
 /**
- * Create a new product in the global catalog
+ * Create a new product (optionally scoped to a store)
  */
-export async function createProduct(input: { name: string; description?: string; category_id?: number; image_url?: string | null }) {
+export async function createProduct(input: { name: string; description?: string; category_id?: number; image_url?: string | null; store_id?: string }) {
     const result = await productsAPI.create(input);
     if (result.success) {
-        logAudit({ action: AUDIT_ACTIONS.CREATE, table_name: AUDIT_TABLES.PRODUCTS, new_values: input, description: `Product "${input.name}" created` });
+        logAudit({ action: AUDIT_ACTIONS.CREATE, table_name: AUDIT_TABLES.PRODUCTS, new_values: input, store_id: input.store_id, description: `Product "${input.name}" created` });
     }
     return result;
 }
 
 /**
- * Update an existing product in the global catalog
+ * Create a product for a specific store and automatically provision its inventory row.
+ */
+export async function createProductForStore(
+    storeId: string,
+    input: { name: string; description?: string; category_id?: number; image_url?: string | null },
+) {
+    const result = await productsAPI.create({ ...input, store_id: storeId });
+    if (!result.success) return result;
+
+    logAudit({ action: AUDIT_ACTIONS.CREATE, table_name: AUDIT_TABLES.PRODUCTS, new_values: { ...input, store_id: storeId }, store_id: storeId, description: `Product "${input.name}" created for store` });
+
+    await inventoryAPI.addProductToStore(storeId, result.data.id, 0, 0);
+    return result;
+}
+
+/**
+ * Update an existing product
  */
 export async function updateProduct(productId: number, input: { name?: string; description?: string; category_id?: number; image_url?: string | null }) {
     const product = await productsAPI.getById(productId);
@@ -48,7 +64,7 @@ export async function updateProduct(productId: number, input: { name?: string; d
 }
 
 /**
- * Delete a product from the global catalog
+ * Delete a product
  */
 export async function deleteProduct(productId: number) {
     const product = await productsAPI.getById(productId);
@@ -163,52 +179,51 @@ export async function removeProductFromStore(storeId: string, productId: number)
 
 // ── Raw Ingredient operations ───────────────────────────────────────
 
-// ── Global Ingredient Catalog ───────────────────────────────────────
+// ── Per-Store Ingredient Catalog ────────────────────────────────────
 
 /**
- * Get all ingredients (global catalog)
+ * Get the ingredient catalog for a specific store
  */
+export async function getIngredientCatalog(storeId: string) {
+    return await ingredientsAPI.getAll(storeId);
+}
+
+/** @deprecated Use getIngredientCatalog(storeId) for per-store catalog */
 export async function getGlobalIngredients() {
     return await ingredientsAPI.getAll();
 }
 
 /**
- * Create a new ingredient (global)
+ * Create a new ingredient for a store
  */
-export async function createGlobalIngredient(input: {
-    name: string;
-    unit: string;
-}) {
-    const result = await ingredientsAPI.create(input);
+export async function createIngredient(storeId: string, input: { name: string; unit: string }) {
+    const result = await ingredientsAPI.create({ ...input, store_id: storeId });
     if (result.success) {
-        logAudit({ action: AUDIT_ACTIONS.CREATE, table_name: AUDIT_TABLES.RAW_INGREDIENTS, new_values: input, description: `Ingredient "${input.name}" created` });
+        logAudit({ action: AUDIT_ACTIONS.CREATE, table_name: AUDIT_TABLES.RAW_INGREDIENTS, store_id: storeId, new_values: input, description: `Ingredient "${input.name}" created` });
     }
     return result;
 }
 
 /**
- * Update an ingredient (global)
+ * Update an ingredient
  */
-export async function updateGlobalIngredient(id: string, input: {
-    name?: string;
-    unit?: string;
-}) {
+export async function updateIngredient(id: string, input: { name?: string; unit?: string }) {
     const ingredient = await ingredientsAPI.getByID(id);
     const result = await ingredientsAPI.update(id, input);
     if (result.success) {
-        logAudit({ action: AUDIT_ACTIONS.UPDATE, table_name: AUDIT_TABLES.RAW_INGREDIENTS, record_id: id, new_values: input, description: `Ingredient ${ingredient.success ? `"${ingredient.data.name}` : `with id = ${id}`} updated` });
+        logAudit({ action: AUDIT_ACTIONS.UPDATE, table_name: AUDIT_TABLES.RAW_INGREDIENTS, record_id: id, new_values: input, description: `Ingredient ${ingredient.success ? `"${ingredient.data.name}"` : `with id = ${id}`} updated` });
     }
     return result;
 }
 
 /**
- * Delete an ingredient (global)
+ * Delete an ingredient
  */
-export async function deleteGlobalIngredient(id: string) {
+export async function deleteIngredient(id: string) {
     const ingredient = await ingredientsAPI.getByID(id);
     const result = await ingredientsAPI.delete(id);
     if (result.success) {
-        logAudit({ action: AUDIT_ACTIONS.DELETE, table_name: AUDIT_TABLES.RAW_INGREDIENTS, record_id: id, description: `Ingredient ${ingredient.success ? `"${ingredient.data.name}` : `with id = ${id}`} deleted` });
+        logAudit({ action: AUDIT_ACTIONS.DELETE, table_name: AUDIT_TABLES.RAW_INGREDIENTS, record_id: id, description: `Ingredient ${ingredient.success ? `"${ingredient.data.name}"` : `with id = ${id}`} deleted` });
     }
     return result;
 }

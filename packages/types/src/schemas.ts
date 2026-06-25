@@ -111,6 +111,7 @@ export const createProductSchema = z.object({
   description: z.string().optional(),
   category_id: z.number().int().optional(),
   image_url: z.string().url().optional().nullable(),
+  store_id: z.string().uuid().optional(),
 });
 
 export const updateProductSchema = createProductSchema.partial();
@@ -404,6 +405,7 @@ export const rawIngredientSchema = z.object({
 export const createRawIngredientSchema = z.object({
   name: z.string().min(2, "Ingredient name must be at least 2 characters"),
   unit: z.string().min(1, "Unit is required"),
+  store_id: z.string().uuid().optional(),
 });
 
 export const updateRawIngredientSchema = createRawIngredientSchema.partial();

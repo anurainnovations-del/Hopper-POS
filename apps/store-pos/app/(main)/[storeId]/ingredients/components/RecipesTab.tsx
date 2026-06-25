@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
-import { getProductsWithInventory, getProductRecipe, setProductRecipe, getGlobalIngredients, addIngredientToStore, getStoreIngredients } from '@/services/inventoryService';
+import { getProductsWithInventory, getProductRecipe, setProductRecipe, getIngredientCatalog, addIngredientToStore, getStoreIngredients } from '@/services/inventoryService';
 import type { ProductWithInventory, RawIngredient } from '@hopper/types';
 import CustomSelect from '@/components/CustomSelect';
 import { Loader2, Plus, Save, Trash2, Box, Beaker, Package } from 'lucide-react';
@@ -25,7 +25,7 @@ export default function RecipesTab({ storeId }: { storeId: string }) {
         const [prodRes, storeInvRes, globalRes] = await Promise.all([
             getProductsWithInventory(storeId),
             getStoreIngredients(storeId),
-            getGlobalIngredients()
+            getIngredientCatalog(storeId)
         ]);
         if (prodRes.success) setProducts(prodRes.data);
         if (storeInvRes.success) setStoreIngredients(storeInvRes.data);

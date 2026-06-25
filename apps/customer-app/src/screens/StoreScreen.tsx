@@ -69,7 +69,7 @@ export const StoreScreen = () => {
       }
       const [{ data: storeData }, { data: catData }, { data: prodData }] = await Promise.all([
         supabase.from("stores").select("*").eq("id", storeId).single(),
-        supabase.from("product_categories").select("*"),
+        supabase.from("product_categories").select("*").eq("store_id", storeId),
         supabase
           .from("inventory_items")
           .select(`id, current_stock, price, updated_at, products (id, name, description, image_url, category_id, created_at)`)

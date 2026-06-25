@@ -15,14 +15,13 @@ export function createIngredientsAPI(supabase: SupabaseClient) {
         // ── Global Catalog CRUD ─────────────────────────────────────────
 
         /**
-         * Get all ingredients (global catalog)
+         * Get ingredients catalog for a specific store (or all if no storeId given)
          */
-        async getAll(): Promise<ApiResult<RawIngredient[]>> {
+        async getAll(storeId?: string): Promise<ApiResult<RawIngredient[]>> {
             try {
-                const { data, error } = await supabase
-                    .from('raw_ingredients')
-                    .select('*')
-                    .order('name');
+                let query = supabase.from('raw_ingredients').select('*').order('name');
+                if (storeId) query = query.eq('store_id', storeId);
+                const { data, error } = await query;
                 if (error) throw error;
                 return { success: true, data: data as RawIngredient[] };
             } catch (error) {

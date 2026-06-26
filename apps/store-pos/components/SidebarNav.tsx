@@ -14,14 +14,12 @@ import {
 	LogOut,
 	Store,
 	ChevronDown,
-	ShoppingBag,
 	Users,
 	Loader2,
 	ScrollText,
-	SlidersHorizontal,
 	BarChart3,
-	ChefHat,
 	Wallet,
+	UtensilsCrossed,
 } from "lucide-react";
 import { PagePermissions } from "@/contexts/PermissionContext";
 import { isAdminRole } from '@hopper/types';
@@ -47,16 +45,14 @@ const storeNavGroups: NavGroup[] = [
 		items: [
 			{ href: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, permission: PagePermissions.DASHBOARD },
 			{ href: 'store', label: 'Store POS', icon: Store, permission: PagePermissions.STORE_POS },
-			{ href: 'inventory', label: 'Inventory', icon: Package, permission: PagePermissions.INVENTORY },
+			{ href: 'stock', label: 'Stock', icon: Package, permission: PagePermissions.INVENTORY },
 			{ href: 'orders', label: 'Orders', icon: ClipboardList, permission: PagePermissions.ORDERS },
 		],
 	},
 	{
-		label: 'Catalog',
+		label: 'Menu',
 		items: [
-			{ href: 'products', label: 'Products', icon: ShoppingBag, permission: PagePermissions.PRODUCTS },
-			{ href: 'modifiers', label: 'Modifiers', icon: SlidersHorizontal, permission: PagePermissions.MODIFIERS },
-			{ href: 'ingredients', label: 'Kitchen', icon: ChefHat, permission: PagePermissions.INVENTORY },
+			{ href: 'menu', label: 'Menu', icon: UtensilsCrossed, permission: PagePermissions.PRODUCTS },
 		],
 	},
 	{
@@ -179,9 +175,8 @@ export default function SidebarNav() {
 			.map(group => ({
 				...group,
 				items: group.items.filter(item => {
-					const perm = item.permission;
-					if (!perm) return true;
-					return hasPermission('view', perm) || hasPermission('edit', perm);
+					if (!item.permission) return true;
+					return hasPermission('view', item.permission);
 				}),
 			}))
 			.filter(group => group.items.length > 0);
